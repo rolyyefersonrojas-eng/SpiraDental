@@ -1,0 +1,231 @@
+---
+import { Icon } from 'astro-icon/components';
+import { footer, company, nav, links, hero } from '../data/site';
+
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const withBase = (href = '') => {
+  if (/^(https?:|mailto:|tel:|#|\/\/)/i.test(href)) return href;
+  if (href.startsWith(base) && base !== '/') return href;
+  return base + href.replace(/^\/+/, '');
+};
+const isExternal = (href = '') => /^https?:/i.test(href);
+const logo = `${base}spira-dental-icono.png`;
+
+const contacts = [
+  { icon: 'lucide:mail', label: 'Escríbanos', value: company.email, href: links.email },
+  { icon: 'lucide:map-pin', label: 'Dirección', value: company.address },
+  { icon: 'lucide:phone', label: 'Llamadas', value: company.phone, href: links.phone },
+  { icon: 'lucide:message-circle', label: 'WhatsApp', value: company.whatsapp, href: links.whatsapp },
+];
+---
+
+<footer class="footer-section relative isolate overflow-hidden bg-[#071329] pt-14 pb-7 text-white sm:pt-16" data-footer data-motion="full" aria-label="Pie de página de Spira Dental">
+  <div class="pointer-events-none absolute inset-0 -z-10 overflow-hidden" aria-hidden="true">
+    <div class="glow one absolute -top-56 left-[5%] h-[28rem] w-[28rem] rounded-full"></div>
+    <div class="glow two absolute -bottom-64 right-0 h-[32rem] w-[32rem] rounded-full"></div>
+    <div class="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-brand/50 to-transparent"></div>
+  </div>
+
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <div class="mb-11 grid grid-cols-1 gap-9 sm:grid-cols-2 lg:grid-cols-[1.25fr_1fr_1.2fr_1.1fr] lg:gap-10">
+
+      <div class="rv">
+        <div class="mb-5 flex items-center gap-3">
+          <img src={logo} alt="Logotipo de Spira Dental" width="56" height="56" loading="lazy" decoding="async" class="size-14 shrink-0 rounded-full bg-white object-contain p-1" />
+          <div class="border-l border-white/20 pl-3">
+            <p class="text-lg font-extrabold leading-none">Spira<span class="text-brand"> Dental</span></p>
+            <p class="mt-1 text-[10px] uppercase tracking-[0.14em] text-slate-300">{nav.backedBy}</p>
+          </div>
+        </div>
+        <p class="mb-5 max-w-xs text-[13px] leading-6 text-slate-300">{hero.text}</p>
+        <a href={withBase(links.ficha)} class="inline-flex items-center gap-2.5 rounded-full border border-brand/30 bg-brand/10 py-1.5 pl-1.5 pr-4 text-xs font-bold text-slate-100 hover:border-brand/60 hover:text-white">
+          <span class="flex size-8 items-center justify-center rounded-full bg-brand/15 text-brand">
+            <Icon name="lucide:file-text" class="size-4" aria-hidden="true" />
+          </span>
+          {hero.secondary}
+          <Icon name="lucide:arrow-up-right" class="size-3.5" aria-hidden="true" />
+        </a>
+        <div class="mt-6 flex items-center gap-3">
+          <a href={links.facebook} target="_blank" rel="noopener noreferrer" aria-label={`${footer.facebook} (se abre en una pestaña nueva)`} class="flex size-10 items-center justify-center rounded-xl border border-white/10 bg-white/5 text-slate-300 transition hover:-translate-y-1 hover:text-brand">
+            <Icon name="lucide:facebook" class="size-4" aria-hidden="true" />
+          </a>
+          <span class="text-xs text-slate-400">Síganos en redes sociales</span>
+        </div>
+      </div>
+
+      <nav class="rv" style="--d:100ms" aria-labelledby="footer-productos">
+        <h2 id="footer-productos" class="heading mb-4"><span class="h-4 w-1 rounded-full bg-brand" aria-hidden="true"></span>{footer.productsTitle}</h2>
+        <ul class="divide-y divide-white/[0.07] text-[13px] text-slate-300">
+          {footer.products.map((product) => (
+            <li>
+              <a href={withBase(product.href)} target={isExternal(product.href) ? '_blank' : undefined} rel={isExternal(product.href) ? 'noopener noreferrer' : undefined} class="group flex items-center justify-between gap-2 py-3 transition hover:translate-x-1 hover:text-white">
+                <span class="flex items-center gap-2.5">
+                  <span class="size-1.5 rounded-full bg-brand/60 group-hover:bg-brand" aria-hidden="true"></span>
+                  {product.name}
+                </span>
+                <Icon name="lucide:arrow-up-right" class="size-3.5 opacity-0 group-hover:opacity-100" aria-hidden="true" />
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+
+      <div class="rv" style="--d:200ms">
+        <h2 class="heading mb-5"><span class="h-4 w-1 rounded-full bg-success" aria-hidden="true"></span>Contáctenos</h2>
+        <ul class="space-y-4 text-[13px]">
+          {contacts.map((c) => (
+            <li class="flex items-start gap-3">
+              <span class:list={['contact-icon', { wa: c.label === 'WhatsApp' }]} aria-hidden="true"><Icon name={c.icon} class="size-4" /></span>
+              <div class="min-w-0">
+                <p class="mb-1 text-xs text-slate-400">{c.label}</p>
+                {c.href ? (
+                  <a href={c.href} target={isExternal(c.href) ? '_blank' : undefined} rel={isExternal(c.href) ? 'noopener noreferrer' : undefined} class="break-words font-semibold text-slate-100 hover:text-brand">{c.value}</a>
+                ) : (
+                  <p class="font-semibold leading-5 text-slate-100">{c.value}</p>
+                )}
+              </div>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <div class="rv" style="--d:300ms">
+        <h2 class="heading mb-5"><span class="h-4 w-1 rounded-full bg-success" aria-hidden="true"></span>Empresa</h2>
+        <div class="rounded-2xl border border-white/10 bg-gradient-to-br from-white/[0.08] to-white/[0.02] p-4 transition hover:-translate-y-1 hover:border-brand/30">
+          <div class="mb-4 flex size-10 items-center justify-center rounded-xl border border-brand/20 bg-brand/10 text-brand" aria-hidden="true">
+            <Icon name="lucide:building-2" class="size-5" />
+          </div>
+          <p class="mb-3 text-sm font-bold leading-relaxed">{company.name}</p>
+          <div class="mb-4 inline-flex items-center gap-2 rounded-lg border border-white/10 bg-black/20 px-2.5 py-1.5">
+            <Icon name="lucide:badge-check" class="size-3.5 text-brand" aria-hidden="true" />
+            <span class="text-xs font-medium text-slate-200">RUC: {company.ruc}</span>
+          </div>
+          <p class="border-t border-white/10 pt-3 text-xs leading-5 text-slate-300">
+            Spira Tech es una empresa peruana dedicada al desarrollo de software y soluciones tecnológicas para organizaciones.
+          </p>
+          <p class="mt-4 text-[10px] font-bold uppercase tracking-[0.12em] text-brand">Tecnología e innovación</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="mb-6 h-px bg-gradient-to-r from-transparent via-white/15 to-transparent" aria-hidden="true"></div>
+
+    <div class="rv flex flex-col items-center justify-between gap-4 text-center md:flex-row md:text-left">
+      <p class="text-xs leading-relaxed text-slate-400">
+        © {footer.year} <span class="font-semibold text-slate-200">{company.name}</span>. {footer.rights} — Ayacucho, Perú.
+      </p>
+      <div class="flex items-center gap-5">
+        <a href={withBase('/privacidad')} class="flex items-center gap-2 py-2 text-xs text-slate-300 hover:text-white">
+          <Icon name="lucide:shield-check" class="size-4" aria-hidden="true" />
+          {footer.privacy}
+        </a>
+        <span class="h-4 w-px bg-white/10" aria-hidden="true"></span>
+        <a href="#" aria-label="Volver arriba" class="flex size-10 items-center justify-center rounded-xl border border-white/10 bg-white/[0.03] text-slate-300 transition hover:-translate-y-1 hover:text-brand">
+          <Icon name="lucide:arrow-up" class="size-4" aria-hidden="true" />
+        </a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script is:inline data-astro-rerun>
+  window.footerMotion = () => {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return 'off';
+    const cores = navigator.hardwareConcurrency || 8;
+    const memory = navigator.deviceMemory || 8;
+    if (navigator.connection?.saveData || cores <= 2 || memory <= 2) return 'lite';
+    return cores <= 4 || memory <= 4 ? 'mid' : 'full';
+  };
+  document.querySelectorAll('[data-footer]').forEach((el) => {
+    el.dataset.motion = window.footerMotion();
+  });
+</script>
+
+<script>
+  let footerCleanup: Array<() => void> = [];
+
+  const initFooter = () => {
+    footerCleanup.forEach((fn) => fn());
+    footerCleanup = [];
+
+    document.querySelectorAll<HTMLElement>('[data-footer]').forEach((root) => {
+      if (root.dataset.ready) return;
+      root.dataset.ready = 'true';
+
+      const tier = root.dataset.motion || 'full';
+
+      if (tier === 'off' || !('IntersectionObserver' in window)) {
+        root.querySelectorAll('.rv').forEach((el) => el.classList.add('in'));
+        return;
+      }
+
+      root.classList.add('motion');
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach((e) => {
+          if (!e.isIntersecting) return;
+          e.target.classList.add('in');
+          io.unobserve(e.target);
+        });
+      }, { threshold: 0.08 });
+      root.querySelectorAll('.rv').forEach((el) => io.observe(el));
+      footerCleanup.push(() => io.disconnect());
+    });
+  };
+
+  initFooter();
+  document.addEventListener('astro:page-load', initFooter);
+  document.addEventListener('astro:before-swap', () => {
+    footerCleanup.forEach((fn) => fn());
+    footerCleanup = [];
+  });
+</script>
+
+<style>
+  .heading { display:flex; align-items:center; gap:12px; color:#fff; font-size:14px; font-weight:800; }
+  .contact-icon { display:flex; width:36px; height:36px; flex-shrink:0; align-items:center; justify-content:center; border:1px solid rgb(255 255 255 / 10%); border-radius:11px; background:rgb(255 255 255 / 5%); color:var(--color-brand, #38bdf8); }
+  .contact-icon.wa { color:#25d366; }
+  a:focus-visible { outline:2px solid var(--color-brand, #38bdf8); outline-offset:3px; }
+  .glow.one { background:radial-gradient(closest-side, color-mix(in srgb, var(--color-brand, #38bdf8) 24%, transparent), transparent); }
+  .glow.two { background:radial-gradient(closest-side, color-mix(in srgb, var(--color-success, #10b981) 22%, transparent), transparent); }
+  .motion .glow { animation:glow 12s ease-in-out infinite alternate; }
+  .motion .rv { opacity:0; translate:0 30px; transition:opacity .7s ease var(--d,0ms), translate .8s ease var(--d,0ms); }
+  .motion .rv.in { opacity:1; translate:none; }
+  @keyframes glow { to { translate:18px -14px; scale:1.1; } }
+
+  /* =========================================================
+     RENDIMIENTO ADAPTATIVO POR DISPOSITIVO
+     ========================================================= */
+
+  /* Gama media (mid): glow apagado, entradas normales */
+  [data-footer][data-motion="mid"] .motion .glow { animation: none; }
+
+  /* Gama baja (lite) y off: sin ciclos infinitos */
+  [data-footer][data-motion="lite"] .motion .glow,
+  [data-footer][data-motion="off"] .motion .glow { animation: none !important; }
+
+  /* En lite/off: entradas más cortas */
+  [data-footer][data-motion="lite"] .motion .rv,
+  [data-footer][data-motion="off"] .motion .rv {
+    translate: 0 16px;
+    transition-duration: .4s;
+  }
+  [data-footer][data-motion="lite"] .motion .rv.in,
+  [data-footer][data-motion="off"] .motion .rv.in { translate: none; }
+
+  /* Táctil: sin levantar ni desplazar al tocar */
+  @media (hover: none) {
+    .hover\:-translate-y-1:hover { transform: none; }
+    .hover\:translate-x-1:hover { transform: none; }
+  }
+
+  /* Pantallas muy pequeñas */
+  @media (max-width: 360px) {
+    .footer-section { padding-top: 2.5rem; padding-bottom: 1.5rem; }
+    .heading { font-size: 13px; }
+  }
+
+  /* Monitores grandes */
+  @media (min-width: 1500px) {
+    .mx-auto.max-w-7xl { max-width: 1280px; }
+  }
+</style>

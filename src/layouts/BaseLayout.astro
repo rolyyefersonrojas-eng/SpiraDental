@@ -1,0 +1,104 @@
+---
+import '@fontsource-variable/inter';
+import '@fontsource-variable/outfit';
+import '../styles/global.css';
+import { SITE_URL, seo, company, faq } from '../data/site';
+
+interface Props { title?: string; description?: string; path?: string; noindex?: boolean; jsonld?: boolean; }
+const { title = seo.title, description = seo.description, path = '/', noindex = false, jsonld = false } = Astro.props;
+const canonical = new URL(path, SITE_URL).href;
+const ogImage = new URL(seo.ogImage, SITE_URL).href;
+
+const graph = [
+  {
+    '@type': 'SoftwareApplication',
+    '@id': `${SITE_URL}/#software`,
+    name: 'Kuyaykiru',
+    alternateName: 'SpiraDental',
+    applicationCategory: 'BusinessApplication',
+    operatingSystem: 'Web',
+    inLanguage: 'es-PE',
+    description: seo.description,
+    url: SITE_URL,
+    audience: { '@type': 'Audience', audienceType: 'Odontólogos, consultorios y clínicas dentales', geographicArea: { '@type': 'Country', name: 'Perú' } },
+    publisher: { '@id': `${SITE_URL}/#org` },
+  },
+  {
+    '@type': 'Organization',
+    '@id': `${SITE_URL}/#org`,
+    name: 'Spira Tech',
+    legalName: company.name,
+    taxID: company.ruc,
+    url: SITE_URL,
+    email: company.email,
+    telephone: '+51921510701',
+    sameAs: ['https://www.facebook.com/spiratech/'],
+    address: { '@type': 'PostalAddress', streetAddress: 'Jr. Otto Valladares Mz. I2 Lt. 8A', addressLocality: 'Ayacucho', addressCountry: 'PE' },
+  },
+  {
+    '@type': 'WebSite',
+    '@id': `${SITE_URL}/#website`,
+    url: SITE_URL,
+    name: 'Kuyaykiru',
+    inLanguage: 'es-PE',
+    publisher: { '@id': `${SITE_URL}/#org` },
+  },
+  {
+    '@type': 'FAQPage',
+    mainEntity: faq.items.map((i) => ({ '@type': 'Question', name: i.q, acceptedAnswer: { '@type': 'Answer', text: i.a } })),
+  },
+];
+---
+<!doctype html>
+<html lang="es-PE">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script is:inline>document.documentElement.classList.add('js');</script>
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {!noindex && <meta name="keywords" content={seo.keywords} />}
+    <meta name="robots" content={noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large'} />
+    <meta name="theme-color" content="#0E1E3D" />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_PE" />
+    <meta property="og:site_name" content="Kuyaykiru" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={seo.ogImageAlt} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+    {jsonld && <script type="application/ld+json" set:html={JSON.stringify({ '@context': 'https://schema.org', '@graph': graph })} />}
+  </head>
+  <body>
+    <slot />
+    <script>
+      // Entrada al hacer scroll: se repite al subir y bajar
+      const items = document.querySelectorAll('[data-reveal], .hero-visual');
+      const io = new IntersectionObserver(
+        (entries) => entries.forEach((e) => e.target.classList.toggle('is-in', e.isIntersecting)),
+        { threshold: 0.12, rootMargin: '0px 0px -6% 0px' },
+      );
+      items.forEach((el) => io.observe(el));
+
+      // Menú móvil
+      const btn = document.getElementById('menu-btn');
+      const menu = document.getElementById('mobile-menu');
+      btn?.addEventListener('click', () => {
+        const open = menu?.classList.toggle('hidden') === false;
+        btn.setAttribute('aria-expanded', String(open));
+      });
+      menu?.querySelectorAll('a').forEach((a) =>
+        a.addEventListener('click', () => { menu.classList.add('hidden'); btn?.setAttribute('aria-expanded', 'false'); }),
+      );
+    </script>
+  </body>
+</html>

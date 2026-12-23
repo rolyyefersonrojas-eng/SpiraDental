@@ -1,0 +1,434 @@
+---
+import { Icon } from 'astro-icon/components';
+import { asset } from '../lib/url';
+
+const LOGO = asset('/spira-dental-icono.png');
+
+const WHATSAPP = '';
+const demoUrl = WHATSAPP
+  ? `https://wa.me/${WHATSAPP}?text=${encodeURIComponent('Hola, quiero solicitar una demostración de Spira Dental.')}`
+  : '#contacto';
+
+const modules = [
+  { id:'agenda', icon:'calendar-days', name:'Agenda', title:'Sepa quién viene y a qué hora',
+    can:[['Programar citas','Registre cada atención en su horario.'],['Organizar horarios','Vea el día de la clínica de un vistazo.'],['Seguir atenciones','Revise qué citas siguen pendientes.']],
+    demo:'Agenda de hoy', rows:[['09:00','Paciente A','Confirmada'],['10:30','Paciente B','En espera'],['12:00','Paciente C','Programada']] },
+  { id:'pacientes', icon:'users-round', name:'Pacientes', title:'Cada paciente, fácil de encontrar',
+    can:[['Registrar pacientes','Guarde sus datos una sola vez.'],['Buscar al instante','Ubique su información sin revisar papeles.'],['Ordenar los datos','Todo el equipo consulta lo mismo.']],
+    demo:'Pacientes', rows:[['PA','Paciente A','Ficha completa'],['PB','Paciente B','Nuevo'],['PC','Paciente C','En tratamiento']] },
+  { id:'historia', icon:'folder-heart', name:'Historia clínica', title:'Los antecedentes a la mano',
+    can:[['Fichas digitales','La información clínica en un solo lugar.'],['Registrar tratamientos','Anote lo realizado en cada visita.'],['Consultar antecedentes','Revise el historial antes de atender.']],
+    demo:'Historial', rows:[['Ene','Evaluación','Registrado'],['Feb','Limpieza','Registrado'],['Mar','Control','Pendiente']] },
+  { id:'caja', icon:'wallet', name:'Caja y pagos', title:'Las cuentas claras cada día',
+    can:[['Ingresos y egresos','Anote cada movimiento.'],['Planes y cuotas','Controle pagos de tratamientos y servicios.'],['Consultar la caja','Revise cuánto se movió en el día.']],
+    demo:'Caja del día', rows:[['+','Consulta','S/ 80'],['+','Cuota','S/ 250'],['−','Materiales','S/ 60']] },
+];
+
+const day = [
+  ['message-circle','Reserva','La solicitud del paciente queda organizada.'],
+  ['calendar-check','Agenda','La cita entra en el horario.'],
+  ['stethoscope','Atención','Se consulta y actualiza la historia clínica.'],
+  ['credit-card','Cobro','Se registra el pago o la cuota.'],
+  ['chart-column','Cierre','Se revisan los movimientos del día.'],
+];
+
+const roles = [
+  ['clipboard-list','Recepción',['Agenda citas','Registra pacientes','Atiende solicitudes']],
+  ['stethoscope','Odontólogo',['Revisa antecedentes','Registra tratamientos','Sigue cada atención']],
+  ['briefcase-business','Administración',['Controla la caja','Gestiona cuotas','Organiza al personal']],
+];
+---
+
+<section class="sd-sec" id="para-su-clinica" data-spira data-motion="full">
+<div class="bg" aria-hidden="true">
+  <div class="glow g1"></div><div class="glow g2"></div><div class="glow g3"></div>
+  <div class="dots"></div>
+  <svg class="waves" viewBox="0 0 1440 160" preserveAspectRatio="none"><path d="M0 60C260 150 520 160 800 118S1230 20 1440 40V160H0Z"/><path d="M560 160C880 158 1010 128 1180 92S1370 70 1440 96V160Z"/></svg>
+</div>
+<div class="sd">
+
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="sdB" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#5A78F5"/><stop offset="1" stop-color="#2547E0"/></linearGradient><linearGradient id="sdG" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#2EDC9A"/><stop offset="1" stop-color="#0B9C78"/></linearGradient><linearGradient id="sdV" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#A08BFF"/><stop offset="1" stop-color="#5A45D6"/></linearGradient><linearGradient id="sdC" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#3DD9F5"/><stop offset="1" stop-color="#0A8FC4"/></linearGradient><linearGradient id="sdN" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#FFFFFF"/><stop offset="1" stop-color="#DBE3FF"/></linearGradient><linearGradient id="sdL" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#CFE0FF"/><stop offset="1" stop-color="#8FB7FF"/></linearGradient><linearGradient id="sdT" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#8FA6FF"/><stop offset="1" stop-color="#2547E0"/></linearGradient><filter id="sdS" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#0B3A8C" flood-opacity=".14"/></filter></defs></svg>
+
+  <!-- PORTADA -->
+  <header class="top">
+    <div class="intro">
+      <p class="brand rv">Spira Dental</p>
+      <h2 class="rv" style="--d:90ms">Toda su clínica dental <em>en un solo sistema</em></h2>
+      <p class="lead rv" style="--d:170ms">Citas, pacientes, historias clínicas y caja conectados para recepción, odontólogos y administración.</p>
+      <div class="rv" style="--d:250ms"><a class="btn" data-wa href={demoUrl} target="_blank" rel="noopener"><Icon name="lucide:message-circle" />Solicitar demostración</a></div>
+    </div>
+    <div class="orbit rv" style="--d:200ms">
+      <i class="ring r1"></i><i class="ring r2"></i>
+      <span class="badge"><img src={LOGO} alt="Logo Spira Dental" width="420" height="420" /></span>
+      <span class="float f1"><Icon name="lucide:calendar-check" />Cita confirmada</span>
+      <span class="float f2"><Icon name="lucide:folder-heart" />Historia al día</span>
+      <span class="float f3"><Icon name="lucide:wallet" />Pago registrado</span>
+    </div>
+  </header>
+
+  <!-- ANTES Y DESPUÉS (usando tus imágenes locales .webp) -->
+  <div class="ad">
+    <figure class="foto antes rv">
+      <img src={asset('/spiradental-experiencia-paciente.webp')} alt="Atención tradicional con documentos en papel" loading="lazy" decoding="async" />
+      <span class="etq">Antes</span>
+      <span class="aviso a1"><Icon name="lucide:calendar-x" />Cita olvidada</span>
+      <span class="aviso a2"><Icon name="lucide:file-question" />Ficha perdida</span>
+      <figcaption>Todo por separado</figcaption>
+    </figure>
+    <span class="paso rv" style="--d:200ms" aria-hidden="true"><Icon name="lucide:arrow-right" /></span>
+    <figure class="foto despues rv" style="--d:250ms">
+      <img src={asset('/spiradental-sistema-en-uso.webp')} alt="Clínica dental usando el sistema digital Spira Dental" loading="lazy" decoding="async" />
+      <span class="etq">Con Spira Dental</span>
+      <span class="aviso a1"><Icon name="lucide:calendar-check" />Cita confirmada</span>
+      <span class="aviso a2"><Icon name="lucide:folder-check" />Ficha a la mano</span>
+      <figcaption>Todo organizado</figcaption>
+    </figure>
+  </div>
+
+  <!-- QUÉ PUEDE HACER -->
+  <div class="block">
+    <h3 class="rv">¿Qué puede hacer con Spira Dental?</h3>
+    <div class="tabs" role="tablist">
+      {modules.map((m, i) => (
+        <button type="button" class="rv" style={`--d:${i * 90}ms`} role="tab" id={`tab-${m.id}`} aria-controls={`panel-${m.id}`} aria-selected={i === 0 ? 'true' : 'false'}>
+          <Icon name={`lucide:${m.icon}`} />{m.name}
+        </button>
+      ))}
+    </div>
+    <div class="stage rv">
+    {modules.map((m, i) => (
+      <div class="panel" role="tabpanel" id={`panel-${m.id}`} aria-labelledby={`tab-${m.id}`} hidden={i !== 0}>
+        <div>
+          <h4>{m.title}</h4>
+          <ul class="can">
+            {m.can.map(([a,b]) => (
+              <li><Icon name="lucide:check" /><div><strong>{a}</strong><span>{b}</span></div></li>
+            ))}
+          </ul>
+        </div>
+        <figure class="screen">
+          {m.id === 'agenda' && (
+            <svg class="art" viewBox="0 0 560 390" role="img" aria-label="Ilustración de Agenda">
+              <rect width="560" height="390" rx="20" fill="#F1F6FF"/><rect width="74" height="390" rx="20" fill="url(#sdN)"/>
+              <image href={LOGO} x="17" y="14" width="40" height="40"/>
+              <rect x="18" y="80" width="38" height="38" rx="12" fill="url(#sdB)" /><rect x="29" y="91" width="16" height="16" rx="5" fill="#fff"/><rect x="29" y="143" width="16" height="16" rx="5" fill="#9AABE6"/><rect x="29" y="195" width="16" height="16" rx="5" fill="#9AABE6"/><rect x="29" y="247" width="16" height="16" rx="5" fill="#9AABE6"/><text x="92" y="39" fill="#071B45" font-size="19" font-weight="900" >Agenda</text><circle cx="526" cy="31" r="15" fill="url(#sdV)" /><circle cx="526" cy="27.7" r="4.8" fill="#fff" /><path d="M517.75 40.3q8.25 -11.25 16.5 0z" fill="#fff"/>
+              <rect x="92" y="62" width="145" height="66" rx="14" fill="#fff" filter="url(#sdS)"/><rect x="104" y="76" width="34" height="34" rx="11" fill="url(#sdB)" /><circle cx="121" cy="93" r="7" fill="#fff" /><text x="148" y="87" fill="#6B7FA6" font-size="10" font-weight="600" >Citas hoy</text><text x="148" y="110" fill="#071B45" font-size="18" font-weight="900" >12</text><rect x="247" y="62" width="145" height="66" rx="14" fill="#fff" filter="url(#sdS)"/><rect x="259" y="76" width="34" height="34" rx="11" fill="url(#sdG)" /><circle cx="276" cy="93" r="7" fill="#fff" /><text x="303" y="87" fill="#6B7FA6" font-size="10" font-weight="600" >Confirmadas</text><text x="303" y="110" fill="#071B45" font-size="18" font-weight="900" >09</text><rect x="402" y="62" width="145" height="66" rx="14" fill="#fff" filter="url(#sdS)"/><rect x="414" y="76" width="34" height="34" rx="11" fill="url(#sdV)" /><circle cx="431" cy="93" r="7" fill="#fff" /><text x="458" y="87" fill="#6B7FA6" font-size="10" font-weight="600" >En espera</text><text x="458" y="110" fill="#071B45" font-size="18" font-weight="900" >03</text><rect x="92" y="140" width="455" height="236" rx="14" fill="#fff" filter="url(#sdS)"/><text x="162" y="166" fill="#6B7FA6" font-size="11" font-weight="700" >Lun 21</text><text x="241" y="166" fill="#6B7FA6" font-size="11" font-weight="700" >Mar 22</text><rect x="303" y="150" width="70" height="24" rx="12" fill="url(#sdB)" /><text x="320" y="166" fill="#fff" font-size="11" font-weight="700" >Mié 23</text><text x="399" y="166" fill="#6B7FA6" font-size="11" font-weight="700" >Jue 24</text><text x="478" y="166" fill="#6B7FA6" font-size="11" font-weight="700" >Vie 25</text><text x="104" y="194" fill="#6B7FA6" font-size="10" font-weight="600" >09:00</text><rect x="142" y="190" width="393" height="1" rx="0" fill="#E6EEFB" /><text x="104" y="232" fill="#6B7FA6" font-size="10" font-weight="600" >10:00</text><rect x="142" y="228" width="393" height="1" rx="0" fill="#E6EEFB" /><text x="104" y="270" fill="#6B7FA6" font-size="10" font-weight="600" >11:00</text><rect x="142" y="266" width="393" height="1" rx="0" fill="#E6EEFB" /><text x="104" y="308" fill="#6B7FA6" font-size="10" font-weight="600" >15:00</text><rect x="142" y="304" width="393" height="1" rx="0" fill="#E6EEFB" /><text x="104" y="346" fill="#6B7FA6" font-size="10" font-weight="600" >16:00</text><rect x="142" y="342" width="393" height="1" rx="0" fill="#E6EEFB" /><rect x="145" y="186" width="70" height="66" rx="9" fill="url(#sdB)" /><text x="153" y="202" fill="#fff" font-size="11" font-weight="800" >Ana Q.</text><text x="153" y="215" fill="#fff" font-size="9" font-weight="500" >Control</text><rect x="145" y="304" width="70" height="36" rx="9" fill="url(#sdV)" /><text x="153" y="320" fill="#fff" font-size="11" font-weight="800" >Luis R.</text><text x="153" y="333" fill="#fff" font-size="9" font-weight="500" >Brackets</text><rect x="224" y="224" width="70" height="70" rx="9" fill="url(#sdV)" /><text x="232" y="240" fill="#fff" font-size="11" font-weight="800" >Rosa H.</text><text x="232" y="253" fill="#fff" font-size="9" font-weight="500" >Limpieza</text><rect x="303" y="186" width="70" height="36" rx="9" fill="url(#sdG)" /><text x="311" y="202" fill="#fff" font-size="11" font-weight="800" >José M.</text><text x="311" y="215" fill="#fff" font-size="9" font-weight="500" >Resina</text><rect x="303" y="266" width="70" height="74" rx="9" fill="url(#sdB)" /><text x="311" y="282" fill="#fff" font-size="11" font-weight="800" >Eva T.</text><text x="311" y="295" fill="#fff" font-size="9" font-weight="500" >Ortodoncia</text><rect x="382" y="228" width="70" height="36" rx="9" fill="url(#sdC)" /><text x="390" y="244" fill="#fff" font-size="11" font-weight="800" >Raúl C.</text><text x="390" y="257" fill="#fff" font-size="9" font-weight="500" >Revisión</text><rect x="461" y="304" width="70" height="58" rx="9" fill="url(#sdG)" /><text x="469" y="320" fill="#fff" font-size="11" font-weight="800" >Mía S.</text><text x="469" y="333" fill="#fff" font-size="9" font-weight="500" >Curación</text><g class="fl"><rect x="392" y="326" width="190" height="58" rx="16" fill="#fff" filter="url(#sdS)"/><circle cx="421" cy="355" r="16" fill="url(#sdG)" /><path d="M414 355l5 5 9-10" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/><text x="446" y="351" fill="#071B45" font-size="12" font-weight="700" >Cita confirmada</text><text x="446" y="368" fill="#6B7FA6" font-size="10" font-weight="600" >Hoy, 10:00</text></g>
+            </svg>
+          )}
+          {m.id === 'pacientes' && (
+            <svg class="art" viewBox="0 0 560 390" role="img" aria-label="Ilustración de Pacientes">
+              <rect width="560" height="390" rx="20" fill="#F1F6FF"/><rect width="74" height="390" rx="20" fill="url(#sdN)"/>
+              <image href={LOGO} x="17" y="14" width="40" height="40"/>
+              <rect x="29" y="91" width="16" height="16" rx="5" fill="#9AABE6"/><rect x="18" y="132" width="38" height="38" rx="12" fill="url(#sdB)" /><rect x="29" y="143" width="16" height="16" rx="5" fill="#fff"/><rect x="29" y="195" width="16" height="16" rx="5" fill="#9AABE6"/><rect x="29" y="247" width="16" height="16" rx="5" fill="#9AABE6"/><text x="92" y="39" fill="#071B45" font-size="19" font-weight="900" >Pacientes</text><circle cx="526" cy="31" r="15" fill="url(#sdV)" /><circle cx="526" cy="27.7" r="4.8" fill="#fff" /><path d="M517.75 40.3q8.25 -11.25 16.5 0z" fill="#fff"/>
+              <rect x="92" y="62" width="262" height="314" rx="14" fill="#fff" filter="url(#sdS)"/><rect x="106" y="76" width="234" height="32" rx="16" fill="#EEF4FF" /><circle cx="123" cy="92" r="6" fill="none" stroke="#0B5CFF" stroke-width="2"/><text x="138" y="96" fill="#6B7FA6" font-size="11" font-weight="500" >Buscar paciente…</text><rect x="106" y="118" width="234" height="54" rx="14" fill="#E4EEFF" /><circle cx="132" cy="145" r="17" fill="url(#sdB)" /><circle cx="132" cy="141.26" r="5.44" fill="#fff" /><path d="M122.65 155.54q9.350000000000001 -12.75 18.700000000000003 0z" fill="#fff"/><text x="158" y="142" fill="#071B45" font-size="12" font-weight="700" >Ana Quispe</text><text x="158" y="159" fill="#6B7FA6" font-size="10" font-weight="500" >Control dental</text><circle cx="322" cy="145" r="5" fill="#12B886" /><rect x="106" y="180" width="234" height="54" rx="14" fill="#F7FAFF" /><circle cx="132" cy="207" r="17" fill="url(#sdV)" /><circle cx="132" cy="203.26" r="5.44" fill="#fff" /><path d="M122.65 217.54q9.350000000000001 -12.75 18.700000000000003 0z" fill="#fff"/><text x="158" y="204" fill="#071B45" font-size="12" font-weight="700" >Luis Rojas</text><text x="158" y="221" fill="#6B7FA6" font-size="10" font-weight="500" >Ortodoncia</text><circle cx="322" cy="207" r="5" fill="#12B886" /><rect x="106" y="242" width="234" height="54" rx="14" fill="#F7FAFF" /><circle cx="132" cy="269" r="17" fill="url(#sdG)" /><circle cx="132" cy="265.26" r="5.44" fill="#fff" /><path d="M122.65 279.54q9.350000000000001 -12.75 18.700000000000003 0z" fill="#fff"/><text x="158" y="266" fill="#071B45" font-size="12" font-weight="700" >Rosa Huamán</text><text x="158" y="283" fill="#6B7FA6" font-size="10" font-weight="500" >Limpieza</text><circle cx="322" cy="269" r="5" fill="#12B886" /><rect x="106" y="304" width="234" height="54" rx="14" fill="#F7FAFF" /><circle cx="132" cy="331" r="17" fill="url(#sdC)" /><circle cx="132" cy="327.26" r="5.44" fill="#fff" /><path d="M122.65 341.54q9.350000000000001 -12.75 18.700000000000003 0z" fill="#fff"/><text x="158" y="328" fill="#071B45" font-size="12" font-weight="700" >José Mendoza</text><text x="158" y="345" fill="#6B7FA6" font-size="10" font-weight="500" >Resina</text><circle cx="322" cy="331" r="5" fill="#12B886" /><rect x="366" y="62" width="181" height="314" rx="14" fill="#fff" filter="url(#sdS)"/><circle cx="456" cy="118" r="36" fill="url(#sdB)" /><circle cx="456" cy="110.08" r="11.52" fill="#fff" /><path d="M436.2 140.32q19.8 -27.0 39.6 0z" fill="#fff"/><text x="456" y="176" fill="#071B45" font-size="16" font-weight="900" text-anchor="middle">Ana Quispe</text><text x="456" y="194" fill="#6B7FA6" font-size="10" font-weight="600" text-anchor="middle">Paciente activa</text><rect x="378" y="208" width="157" height="36" rx="10" fill="#F3F7FF" /><text x="388" y="223" fill="#6B7FA6" font-size="9" font-weight="600" >Edad</text><text x="388" y="237" fill="#071B45" font-size="11" font-weight="800" >28 años</text><rect x="378" y="250" width="157" height="36" rx="10" fill="#F3F7FF" /><text x="388" y="265" fill="#6B7FA6" font-size="9" font-weight="600" >Última visita</text><text x="388" y="279" fill="#071B45" font-size="11" font-weight="800" >12 dic</text><rect x="378" y="292" width="157" height="36" rx="10" fill="#F3F7FF" /><text x="388" y="307" fill="#6B7FA6" font-size="9" font-weight="600" >Próxima cita</text><text x="388" y="321" fill="#071B45" font-size="11" font-weight="800" >Hoy 09:00</text><rect x="378" y="338" width="157" height="28" rx="14" fill="url(#sdB)" /><text x="456" y="356" fill="#fff" font-size="11" font-weight="800" text-anchor="middle">Ver historia clínica</text>
+            </svg>
+          )}
+          {m.id === 'historia' && (
+            <svg class="art" viewBox="0 0 560 390" role="img" aria-label="Ilustración de Historia clínica">
+              <rect width="560" height="390" rx="20" fill="#F1F6FF"/><rect width="74" height="390" rx="20" fill="url(#sdN)"/>
+              <image href={LOGO} x="17" y="14" width="40" height="40"/>
+              <rect x="29" y="91" width="16" height="16" rx="5" fill="#9AABE6"/><rect x="29" y="143" width="16" height="16" rx="5" fill="#9AABE6"/><rect x="18" y="184" width="38" height="38" rx="12" fill="url(#sdB)" /><rect x="29" y="195" width="16" height="16" rx="5" fill="#fff"/><rect x="29" y="247" width="16" height="16" rx="5" fill="#9AABE6"/><text x="92" y="39" fill="#071B45" font-size="19" font-weight="900" >Historia clínica</text><circle cx="526" cy="31" r="15" fill="url(#sdV)" /><circle cx="526" cy="27.7" r="4.8" fill="#fff" /><path d="M517.75 40.3q8.25 -11.25 16.5 0z" fill="#fff"/>
+              <rect x="92" y="62" width="200" height="314" rx="14" fill="#fff" filter="url(#sdS)"/><rect x="104" y="74" width="176" height="190" rx="14" fill="url(#sdN)" /><circle cx="192" cy="165" r="70" fill="#19C8F5" opacity=".18"/><path class="fl" d="M160 115c16-14 26 0 32 0s18-14 34 0c17 18 2 44-3 62-5 20-8 46-17 46s-6-36-14-36-5 36-14 36-12-26-17-46c-5-18-18-44-1-62z" fill="url(#sdT)" stroke="#fff" stroke-width="3"/><text x="108" y="290" fill="#071B45" font-size="15" font-weight="900" >Ana Quispe</text><text x="108" y="308" fill="#6B7FA6" font-size="10" font-weight="600" >Historia clínica digital</text><text x="108" y="338" fill="#6B7FA6" font-size="10" font-weight="600" >Avance del tratamiento</text><rect x="108" y="348" width="168" height="10" rx="5" fill="#E4EEFF" /><rect x="108" y="348" width="118" height="10" rx="5" fill="url(#sdG)" /><rect x="320" y="78" width="3" height="270" rx="2" fill="#CFE0FF" /><circle cx="321" cy="96" r="11" fill="url(#sdB)" stroke="#fff" stroke-width="3"/><rect x="344" y="64" width="203" height="66" rx="14" fill="#fff" filter="url(#sdS)"/><text x="358" y="91" fill="#071B45" font-size="13" font-weight="800" >Evaluación inicial</text><text x="358" y="111" fill="#6B7FA6" font-size="10" font-weight="600" >12 ene</text><rect x="482" y="100" width="52" height="18" rx="9" fill="#E3F8F0" /><text x="490" y="112" fill="#0B7A55" font-size="9" font-weight="800" >Hecho</text><circle cx="321" cy="176" r="11" fill="url(#sdC)" stroke="#fff" stroke-width="3"/><rect x="344" y="144" width="203" height="66" rx="14" fill="#fff" filter="url(#sdS)"/><text x="358" y="171" fill="#071B45" font-size="13" font-weight="800" >Limpieza dental</text><text x="358" y="191" fill="#6B7FA6" font-size="10" font-weight="600" >03 feb</text><rect x="482" y="180" width="52" height="18" rx="9" fill="#E3F8F0" /><text x="490" y="192" fill="#0B7A55" font-size="9" font-weight="800" >Hecho</text><circle cx="321" cy="256" r="11" fill="url(#sdV)" stroke="#fff" stroke-width="3"/><rect x="344" y="224" width="203" height="66" rx="14" fill="#fff" filter="url(#sdS)"/><text x="358" y="251" fill="#071B45" font-size="13" font-weight="800" >Resina en molar</text><text x="358" y="271" fill="#6B7FA6" font-size="10" font-weight="600" >18 mar</text><rect x="482" y="260" width="52" height="18" rx="9" fill="#E3F8F0" /><text x="490" y="272" fill="#0B7A55" font-size="9" font-weight="800" >Hecho</text><circle cx="321" cy="336" r="11" fill="url(#sdG)" stroke="#fff" stroke-width="3"/><rect x="344" y="304" width="203" height="66" rx="14" fill="#fff" filter="url(#sdS)"/><text x="358" y="331" fill="#071B45" font-size="13" font-weight="800" >Control programado</text><text x="358" y="351" fill="#6B7FA6" font-size="10" font-weight="600" >22 abr</text><rect x="482" y="340" width="52" height="18" rx="9" fill="#FFF3DC" /><text x="490" y="352" fill="#8A5A00" font-size="9" font-weight="800" >Próximo</text>
+            </svg>
+          )}
+          {m.id === 'caja' && (
+            <svg class="art" viewBox="0 0 560 390" role="img" aria-label="Ilustración de Caja y pagos">
+              <rect width="560" height="390" rx="20" fill="#F1F6FF"/><rect width="74" height="390" rx="20" fill="url(#sdN)"/>
+              <image href={LOGO} x="17" y="14" width="40" height="40"/>
+              <rect x="29" y="91" width="16" height="16" rx="5" fill="#9AABE6"/><rect x="29" y="143" width="16" height="16" rx="5" fill="#9AABE6"/><rect x="29" y="195" width="16" height="16" rx="5" fill="#9AABE6"/><rect x="18" y="236" width="38" height="38" rx="12" fill="url(#sdB)" /><rect x="29" y="247" width="16" height="16" rx="5" fill="#fff"/><text x="92" y="39" fill="#071B45" font-size="19" font-weight="900" >Caja y pagos</text><circle cx="526" cy="31" r="15" fill="url(#sdV)" /><circle cx="526" cy="27.7" r="4.8" fill="#fff" /><path d="M517.75 40.3q8.25 -11.25 16.5 0z" fill="#fff"/>
+              <rect x="92" y="62" width="145" height="66" rx="14" fill="#fff" filter="url(#sdS)"/><rect x="104" y="76" width="34" height="34" rx="11" fill="url(#sdG)" /><circle cx="121" cy="93" r="7" fill="#fff" /><text x="148" y="87" fill="#6B7FA6" font-size="10" font-weight="600" >Ingresos</text><text x="148" y="110" fill="#071B45" font-size="18" font-weight="900" >S/ 850</text><rect x="247" y="62" width="145" height="66" rx="14" fill="#fff" filter="url(#sdS)"/><rect x="259" y="76" width="34" height="34" rx="11" fill="url(#sdV)" /><circle cx="276" cy="93" r="7" fill="#fff" /><text x="303" y="87" fill="#6B7FA6" font-size="10" font-weight="600" >Egresos</text><text x="303" y="110" fill="#071B45" font-size="18" font-weight="900" >S/ 160</text><rect x="402" y="62" width="145" height="66" rx="14" fill="#fff" filter="url(#sdS)"/><rect x="414" y="76" width="34" height="34" rx="11" fill="url(#sdB)" /><circle cx="431" cy="93" r="7" fill="#fff" /><text x="458" y="87" fill="#6B7FA6" font-size="10" font-weight="600" >Saldo</text><text x="458" y="110" fill="#071B45" font-size="18" font-weight="900" >S/ 690</text><rect x="92" y="140" width="290" height="236" rx="14" fill="#fff" filter="url(#sdS)"/><text x="108" y="166" fill="#071B45" font-size="13" font-weight="800" >Ingresos de la semana</text><rect x="112" y="286" width="28" height="64" rx="8" fill="url(#sdL)" /><text x="115" y="366" fill="#6B7FA6" font-size="10" font-weight="600" >Lun</text><rect x="155" y="252" width="28" height="98" rx="8" fill="url(#sdL)" /><text x="158" y="366" fill="#6B7FA6" font-size="10" font-weight="600" >Mar</text><rect x="198" y="270" width="28" height="80" rx="8" fill="url(#sdL)" /><text x="201" y="366" fill="#6B7FA6" font-size="10" font-weight="600" >Mié</text><rect x="241" y="222" width="28" height="128" rx="8" fill="url(#sdL)" /><text x="244" y="366" fill="#6B7FA6" font-size="10" font-weight="600" >Jue</text><rect x="284" y="242" width="28" height="108" rx="8" fill="url(#sdL)" /><text x="287" y="366" fill="#6B7FA6" font-size="10" font-weight="600" >Vie</text><rect x="327" y="192" width="28" height="158" rx="8" fill="url(#sdB)" /><text x="330" y="366" fill="#6B7FA6" font-size="10" font-weight="600" >Sáb</text><rect x="394" y="140" width="153" height="236" rx="14" fill="#fff" filter="url(#sdS)"/><text x="408" y="166" fill="#071B45" font-size="13" font-weight="800" >Por categoría</text><circle cx="470" cy="234" r="42" fill="none" stroke="#E4EEFF" stroke-width="18"/><circle cx="470" cy="234" r="42" fill="none" stroke="url(#sdB)" stroke-width="18" stroke-dasharray="170 264" transform="rotate(-90 470 234)"/><text x="470" y="239" fill="#071B45" font-size="16" font-weight="900" text-anchor="middle">65%</text><circle cx="412" cy="310" r="5" fill="#0B5CFF" /><text x="424" y="314" fill="#6B7FA6" font-size="10" font-weight="600" >Tratamientos</text><circle cx="412" cy="334" r="5" fill="#B9D2FF" /><text x="424" y="338" fill="#6B7FA6" font-size="10" font-weight="600" >Consultas</text><g class="fl"><rect x="122" y="190" width="190" height="58" rx="16" fill="#fff" filter="url(#sdS)"/><circle cx="151" cy="219" r="16" fill="url(#sdG)" /><path d="M144 219l5 5 9-10" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/><text x="176" y="215" fill="#071B45" font-size="12" font-weight="700" >Pago registrado</text><text x="176" y="232" fill="#6B7FA6" font-size="10" font-weight="600" >Cuota · S/ 250</text></g>
+            </svg>
+          )}
+        </figure>
+      </div>
+    ))}
+    </div>
+  </div>
+
+  <!-- UN DÍA EN LA CLÍNICA -->
+  <div class="block">
+    <h3 class="rv">Así le acompaña durante el día</h3>
+    <ol class="day">
+      <li class="track rv" aria-hidden="true"></li>
+      {day.map(([i,a,b], n) => (
+        <li class="rv" style={`--d:${n * 110}ms`}><span><Icon name={`lucide:${i}`} /></span><div><strong>{a}</strong><p>{b}</p></div></li>
+      ))}
+    </ol>
+  </div>
+
+  <!-- POR ROL -->
+  <div class="roles">
+    {roles.map(([i,a,list], n) => (
+      <article class="rv" style={`--d:${n * 130}ms`}>
+        <span><Icon name={`lucide:${i}`} /></span>
+        <h4>{a}</h4>
+        <ul>{(list as string[]).map((t) => <li>{t}</li>)}</ul>
+      </article>
+    ))}
+  </div>
+
+  <!-- CIERRE -->
+  <div class="end rv">
+    <h3>Vea cómo funcionaría en su clínica</h3>
+    <a class="btn" data-wa href={demoUrl} target="_blank" rel="noopener"><Icon name="lucide:message-circle" />Solicitar demostración</a>
+  </div>
+</div>
+</section>
+
+<script is:inline data-astro-rerun>
+  window.spiraMotion = () => {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return 'off';
+    const cores = navigator.hardwareConcurrency || 8;
+    const memory = navigator.deviceMemory || 8;
+    if (navigator.connection?.saveData || cores <= 2 || memory <= 2) return 'lite';
+    return cores <= 4 || memory <= 4 ? 'mid' : 'full';
+  };
+  document.querySelectorAll('[data-spira]').forEach((el) => {
+    el.dataset.motion = window.spiraMotion();
+  });
+</script>
+
+<script>
+  let spiraCleanup: Array<() => void> = [];
+
+  const init = () => {
+    spiraCleanup.forEach((fn) => fn());
+    spiraCleanup = [];
+
+    document.querySelectorAll<HTMLElement>('[data-spira]').forEach((root) => {
+      if (root.dataset.ready) return;
+      root.dataset.ready = 'true';
+
+      const tier = root.dataset.motion || 'full';
+
+      // Toma el número del botón flotante si no pusiste uno arriba
+      const other = [...document.querySelectorAll<HTMLAnchorElement>('a[href*="wa.me/"], a[href*="api.whatsapp.com"]')]
+        .find((a) => !a.hasAttribute('data-wa'));
+      const num = other?.href.match(/(?:wa\.me\/|phone=)\+?(\d{8,15})/)?.[1];
+      root.querySelectorAll<HTMLAnchorElement>('a[data-wa]').forEach((a) => {
+        if (a.getAttribute('href') === '#contacto' && num) {
+          a.href = `https://wa.me/${num}?text=${encodeURIComponent('Hola, quiero solicitar una demostración de Spira Dental.')}`;
+        }
+      });
+
+      // Tabs
+      const tabs = root.querySelectorAll<HTMLButtonElement>('[role="tab"]');
+      tabs.forEach((tab) => {
+        const onClick = () => {
+          tabs.forEach((t) => t.setAttribute('aria-selected', String(t === tab)));
+          root.querySelectorAll<HTMLElement>('.panel').forEach((p) => {
+            p.hidden = p.id !== tab.getAttribute('aria-controls');
+          });
+        };
+        tab.addEventListener('click', onClick);
+        spiraCleanup.push(() => tab.removeEventListener('click', onClick));
+      });
+
+      // Reduced motion / sin IO: mostrar todo, sin animar
+      if (tier === 'off' || !('IntersectionObserver' in window)) {
+        root.querySelectorAll('.rv').forEach((el) => el.classList.add('in'));
+        return;
+      }
+
+      root.classList.add('motion');
+
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach((e) => {
+          const el = e.target as HTMLElement;
+          if (e.intersectionRatio >= 0.12) el.classList.add('in');
+          else if (!e.isIntersecting) {
+            el.dataset.from = e.boundingClientRect.top < 0 ? 'above' : 'below';
+            el.classList.remove('in');
+          }
+        });
+      }, { threshold: [0, 0.12] });
+      root.querySelectorAll('.rv').forEach((el) => io.observe(el));
+      spiraCleanup.push(() => io.disconnect());
+
+      // El logo se mueve con el scroll SOLO en gama mid/full
+      if (tier === 'mid' || tier === 'full') {
+        let frame = 0;
+        const onScroll = () => {
+          frame ||= requestAnimationFrame(() => {
+            frame = 0;
+            const y = Math.max(-1, Math.min(1, root.getBoundingClientRect().top / innerHeight));
+            root.style.setProperty('--s', y.toFixed(3));
+          });
+        };
+        window.addEventListener('scroll', onScroll, { passive: true });
+        spiraCleanup.push(() => {
+          window.removeEventListener('scroll', onScroll);
+          cancelAnimationFrame(frame);
+        });
+      }
+    });
+  };
+
+  init();
+  document.addEventListener('astro:page-load', init);
+  document.addEventListener('astro:before-swap', () => {
+    spiraCleanup.forEach((fn) => fn());
+    spiraCleanup = [];
+  });
+</script>
+
+<style>
+.sd { --ink:#0a1a4f; --blue:#2547e0; --cyan:#22b8f0; --soft:#55648f; --line:#e3e9ff; position:relative; display:grid; gap:56px; padding:32px 0; color:var(--ink); }
+.sd * { box-sizing:border-box; }
+h2, h3, h4, p, ul, ol { margin:0; padding:0; }
+ul, ol { list-style:none; }
+.sd svg { width:20px; height:20px; flex-shrink:0; }
+
+.top { display:flex; align-items:center; gap:40px; padding:48px; border-radius:28px; background:radial-gradient(ellipse at 15% 45%, rgba(99,120,240,.45), transparent 50%), linear-gradient(105deg,#f7f9ff 30%,#e3e9ff 65%,#cdd8fc); }
+.badge { display:grid; place-items:center; width:clamp(130px,17vw,200px); aspect-ratio:1; flex-shrink:0; border-radius:50%; background:#fff; box-shadow:0 20px 44px rgba(10,26,110,.25); animation:bob 6s ease-in-out infinite; }
+.badge img { width:82%; height:82%; object-fit:contain; }
+.brand { display:inline-block; padding:7px 15px; border-radius:40px; background:#dbe3ff; color:#1b38b8; font-size:13px; font-weight:800; }
+.sd .top h2 { margin:14px 0 12px; color:var(--ink); font-size:clamp(32px,4.4vw,52px); font-weight:800; line-height:1.06; letter-spacing:-.035em; text-wrap:balance; }
+h2 em { display:block; font-style:normal; color:var(--blue); }
+.lead { max-width:500px; margin-bottom:24px; color:#34467a; line-height:1.6; }
+.btn { display:inline-flex; align-items:center; justify-content:center; gap:10px; min-height:52px; padding:0 24px; border-radius:14px; background:var(--blue); color:#fff; font-weight:800; text-decoration:none; box-shadow:0 12px 26px rgba(37,71,224,.35); transition:translate .2s; }
+.btn:hover { translate:0 -3px; }
+.btn:focus-visible, .tabs button:focus-visible { outline:3px solid var(--cyan); outline-offset:3px; }
+
+.sd .block > h3 { margin-bottom:22px; color:var(--ink); text-align:center; font-size:clamp(24px,3vw,34px); font-weight:800; text-wrap:balance; }
+.tabs { display:grid; grid-template-columns:repeat(4,1fr); gap:14px; margin-bottom:16px; }
+.tabs button { display:flex; align-items:center; justify-content:center; gap:8px; min-height:58px; padding:8px; border:1.5px solid transparent; border-radius:18px; background:#fff; color:var(--ink); font:inherit; font-weight:800; cursor:pointer; box-shadow:0 14px 32px rgba(37,71,224,.14); transition:translate .25s; }
+.tabs button:hover { translate:0 -4px; }
+.tabs button[aria-selected="true"] { border-color:var(--blue); background:var(--blue); color:#fff; box-shadow:0 0 0 4px rgba(79,110,240,.2), 0 18px 36px rgba(37,71,224,.4); }
+
+.panel { display:grid; grid-template-columns:.75fr 1.25fr; gap:32px; padding:30px; border-radius:22px; background:#fff; box-shadow:0 30px 60px rgba(10,26,110,.18); animation:up .45s ease; }
+.panel[hidden] { display:none; }
+.sd .panel h4 { margin-bottom:20px; color:var(--ink); font-size:24px; font-weight:800; text-wrap:balance; }
+.can { display:grid; gap:16px; }
+.can li { display:flex; gap:12px; }
+.can li > :global(svg) { color:var(--blue); }
+.can strong, .can span { display:block; }
+.can span { color:var(--soft); font-size:14px; line-height:1.6; }
+.screen { align-self:center; margin:0; padding:10px; border:1px solid var(--line); border-radius:28px; background:linear-gradient(135deg,#e3e9ff,#cdd8fc); box-shadow:0 22px 44px rgba(37,71,224,.22); transition:translate .4s; }
+.screen:hover { translate:0 -6px; }
+.sd .art { display:block; width:100%; height:auto; border-radius:20px; }
+.fl { animation:bob 4s ease-in-out infinite; }
+
+.day { display:grid; grid-template-columns:repeat(5,1fr); gap:14px; }
+.day li, .roles article { border-radius:18px; background:#fff; box-shadow:0 14px 32px rgba(37,71,224,.14); transition:translate .25s; }
+.day li:hover, .roles article:hover { translate:0 -6px; }
+.day li { padding:18px 14px; border-bottom:4px solid var(--blue); }
+.day span, .roles span { display:grid; place-items:center; width:44px; height:44px; margin-bottom:14px; border-radius:12px; background:var(--line); color:var(--blue); }
+.day p { margin-top:6px; color:var(--soft); font-size:13px; line-height:1.6; }
+.roles { display:grid; grid-template-columns:repeat(3,1fr); gap:18px; }
+.roles article { padding:26px; }
+.sd .roles h4 { margin-bottom:12px; color:var(--ink); font-size:20px; font-weight:800; }
+.roles li { padding:10px 0; border-top:1px solid var(--line); color:#34467a; }
+
+.end { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:20px; padding:34px; border-radius:24px; background:linear-gradient(105deg,#f7f9ff,#cdd8fc); }
+.sd .end h3 { color:var(--ink); font-size:clamp(20px,2.6vw,28px); font-weight:800; }
+
+@keyframes up { from { opacity:0; translate:0 14px; } }
+@keyframes bob { 50% { translate:0 -9px; } }
+
+@media (max-width:850px) {
+  .sd { gap:40px; }
+  .top { flex-direction:column; gap:20px; padding:30px 18px; text-align:center; }
+  .tabs { grid-template-columns:1fr 1fr; gap:10px; }
+  .panel { grid-template-columns:1fr; padding:18px 12px; }
+  .screen { padding:5px; }
+  .day, .roles { grid-template-columns:1fr; }
+  .day li { display:flex; gap:14px; }
+  .day span { flex-shrink:0; margin:0; }
+  .btn { width:100%; }
+}
+.sd-sec { position:relative; isolation:isolate; width:100vw; margin-left:calc(50% - 50vw); padding:40px 0 72px; overflow:hidden; background:#F4F7FF; }
+.bg { position:absolute; inset:0; z-index:-1; pointer-events:none; background:radial-gradient(ellipse at 76% 14%, rgba(99,120,240,.38), transparent 34%), radial-gradient(ellipse at 8% 45%, rgba(84,140,255,.18), transparent 30%), radial-gradient(ellipse at 90% 72%, rgba(110,80,255,.17), transparent 30%), linear-gradient(180deg,#F4F7FF 0%,#E6ECFF 18%,#EEF4FF 50%,#E8EEFF 80%,#F4F7FF 100%); }
+.dots { position:absolute; inset:0; background-image:radial-gradient(rgba(15,60,160,.14) 1px, transparent 1px); background-size:28px 28px; opacity:.4; mask-image:linear-gradient(transparent,#000 12%,#000 88%,transparent); }
+.glow { position:absolute; width:480px; height:480px; border-radius:50%; filter:blur(120px); animation:drift 14s ease-in-out infinite alternate; }
+.g1 { top:0; left:-180px; background:rgba(64,130,255,.28); }
+.g2 { top:38%; right:-200px; background:rgba(120,90,255,.24); animation-delay:-5s; }
+.g3 { bottom:-120px; left:20%; background:rgba(34,184,240,.18); animation-delay:-8s; }
+.waves { position:absolute; left:0; top:360px; width:100%; height:140px; opacity:.16; fill:#2547E0; }
+.sd { max-width:1200px; margin:0 auto; padding:32px 24px; }
+
+.top { display:grid; grid-template-columns:1.1fr .9fr; align-items:center; gap:40px; min-height:440px; padding:0; background:none; }
+.orbit { position:relative; display:grid; place-items:center; height:400px; }
+.sd .orbit { translate:0 calc(var(--s,0) * 40px); }
+.orbit .badge { width:240px; }
+.ring { position:absolute; aspect-ratio:1; border-radius:50%; border:1.5px dashed rgba(37,71,224,.3); animation:spin 40s linear infinite; }
+.r1 { width:320px; } .r2 { width:400px; border-style:solid; border-color:rgba(37,71,224,.1); }
+.float { position:absolute; display:flex; align-items:center; gap:9px; padding:12px 16px; border-radius:16px; background:#fff; color:var(--ink); font-size:13px; font-weight:800; box-shadow:0 18px 36px rgba(37,71,224,.22); animation:bob 4.5s ease-in-out infinite; }
+.float :global(svg) { color:var(--blue); }
+.f1 { top:34px; left:0; } .f2 { top:110px; right:0; animation-delay:-1.5s; } .f3 { bottom:34px; left:30px; animation-delay:-3s; }
+
+.day { position:relative; }
+.day .track { position:absolute; top:-12px; left:0; right:0; height:4px; padding:0; border:0; border-radius:4px; background:linear-gradient(90deg,var(--blue),var(--cyan)); box-shadow:none; transform-origin:left; }
+
+.motion .rv { opacity:0; transform:translateY(60px) scale(.93); transition:opacity 1s cubic-bezier(.2,.7,.2,1) var(--d,0ms), transform 1s cubic-bezier(.2,.7,.2,1) var(--d,0ms), translate .3s, background-color .3s, box-shadow .3s; }
+.motion .rv[data-from="above"]:not(.in) { transform:translateY(-60px) scale(.93); }
+.motion .rv.in { opacity:1; transform:none; }
+.motion .day .track { transform:scaleX(0); filter:none; transition:transform 1.6s ease .2s, opacity .4s; }
+.motion .day .track.in { transform:none; }
+@keyframes spin { to { rotate:360deg; } }
+@keyframes drift { to { transform:translate(30px,24px) scale(1.1); } }
+
+@media (max-width:850px) {
+  .sd { padding:20px 16px; }
+  .top { grid-template-columns:1fr; gap:10px; padding:0; }
+  .orbit { height:310px; }
+  .sd .orbit { translate:none; }
+  .orbit .badge { width:170px; }
+  .r1 { width:230px; } .r2 { width:290px; }
+  .float { font-size:11px; padding:9px 11px; }
+  .day .track { display:none; }
+  .motion .rv { filter:none; }
+}
+.ad { position:relative; display:grid; grid-template-columns:1fr 1fr; gap:28px; }
+.foto { position:relative; margin:0; height:340px; overflow:hidden; border:5px solid #fff; border-radius:24px; background:#dbe3ff; box-shadow:0 22px 44px rgba(37,71,224,.22); }
+.foto img { width:100%; height:100%; object-fit:cover; transition:scale 1.8s ease; }
+.foto::after { content:''; position:absolute; inset:45% 0 0; background:linear-gradient(transparent,rgba(8,26,90,.85)); }
+.antes img { filter:saturate(.6); }
+.motion .foto:not(.in) img { scale:1.14; }
+.etq, .aviso, .foto figcaption { position:absolute; z-index:1; }
+.etq { top:14px; left:14px; padding:8px 14px; border-radius:30px; background:#c62a25; color:#fff; font-size:12px; font-weight:800; }
+.despues .etq { background:#0b7a48; }
+.foto figcaption { left:20px; bottom:16px; color:#fff; font-size:22px; font-weight:800; }
+.aviso { display:flex; align-items:center; gap:8px; padding:8px 12px; border-radius:12px; background:#fff; font-size:12px; font-weight:800; box-shadow:0 10px 22px rgba(8,20,64,.25); animation:bob 4s ease-in-out infinite; }
+.antes .aviso :global(svg) { color:#c62a25; }
+.despues .aviso :global(svg) { color:#0b7a48; }
+.a1 { top:62px; left:14px; } .a2 { top:108px; right:14px; animation-delay:-2s; }
+.paso { position:absolute; z-index:2; left:calc(50% - 28px); top:142px; display:grid; place-items:center; width:56px; height:56px; border:4px solid #fff; border-radius:50%; background:var(--blue); color:#fff; box-shadow:0 10px 26px rgba(37,71,224,.45); }
+@media (max-width:700px) {
+  .ad { grid-template-columns:1fr; gap:16px; }
+  .foto { height:240px; }
+  .a2 { display:none; }
+  .paso { display:none; }
+}
+@media (prefers-reduced-motion:reduce) {
+  .aviso { animation:none; }
+  .foto img { transition:none; }
+  .glow, .ring, .float { animation:none; }
+  .badge, .panel, .fl { animation:none; }
+  .btn, .screen, .tabs button, .day li, .roles article { transition:none; }
+}
+
+/* GAMA BAJA: sin ciclos infinitos, sin blur, sin zoom */
+[data-spira][data-motion="lite"] .glow,
+[data-spira][data-motion="lite"] .ring,
+[data-spira][data-motion="lite"] .float,
+[data-spira][data-motion="lite"] .badge,
+[data-spira][data-motion="lite"] .fl,
+[data-spira][data-motion="lite"] .aviso { animation: none; }
+[data-spira][data-motion="lite"] .motion .rv { filter: none; }
+[data-spira][data-motion="lite"] .motion .foto:not(.in) img { scale: 1; }
+[data-spira][data-motion="lite"] .day .track { display: none; }
+[data-spira][data-motion="lite"] .sd .orbit { translate: none; }
+
+/* Blur solo en gama media/alta */
+[data-spira][data-motion="full"] .motion .rv,
+[data-spira][data-motion="mid"]  .motion .rv { filter: blur(6px); }
+[data-spira][data-motion="full"] .motion .rv.in,
+[data-spira][data-motion="mid"]  .motion .rv.in { filter: none; }
+
+/* En móvil el blur es caro */
+@media (max-width: 850px) {
+  [data-spira][data-motion="full"] .motion .rv,
+  [data-spira][data-motion="mid"]  .motion .rv { filter: none; }
+}
+</style>

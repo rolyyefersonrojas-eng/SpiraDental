@@ -1,0 +1,1001 @@
+
+---
+import { Icon } from 'astro-icon/components';
+import Section from './ui/Section.astro';
+import SectionHead from './ui/SectionHead.astro';
+
+const antes = [
+  'Citas anotadas en cuadernos y papeles',
+  'Pacientes que olvidan y no llegan',
+  'Cobros y deudas sin control',
+  'Historias clínicas difíciles de encontrar',
+];
+
+const despues = [
+  'Agenda ordenada, sin citas cruzadas',
+  'Recordatorios automáticos a tus pacientes',
+  'Pagos y deudas siempre claros',
+  'Toda la información en un solo lugar',
+];
+---
+
+<Section id="sistema" tone="white">
+
+  <section class="show-premium">
+
+    <!-- FONDO -->
+    <div class="show-bg" aria-hidden="true">
+      <div class="show-glow show-glow-one"></div>
+      <div class="show-glow show-glow-two"></div>
+      <div class="show-grid"></div>
+    </div>
+
+    <!-- ENCABEZADO -->
+    <div class="show-heading" data-reveal>
+      <SectionHead
+        eyebrow="CÓMO TE AYUDA"
+        title="De la desorganización al control"
+      />
+      <p class="show-description">
+        Mira cómo cambia el día a día de tu clínica.
+      </p>
+    </div>
+
+    <!-- ANTES / DESPUÉS -->
+    <div class="show-compare">
+
+      <!-- ANTES -->
+      <article class="show-card show-before" data-reveal>
+        <div class="show-card-top">
+          <span class="show-tag show-tag-before">
+            <span class="show-status-dot"></span>
+            ANTES
+          </span>
+          <span class="show-card-number">01</span>
+        </div>
+
+        <h3>Sin sistema</h3>
+        <p class="show-card-subtitle">
+          Una gestión que complica tu día.
+        </p>
+
+        <ul>
+          {antes.map((t) => (
+            <li>
+              <span class="show-mark show-mark-bad">
+                <Icon name="lucide:circle-x" />
+              </span>
+              <span>{t}</span>
+            </li>
+          ))}
+        </ul>
+
+        <div class="show-card-bottom show-bottom-before">
+          <Icon name="lucide:alert-circle" />
+          <span>Procesos poco organizados</span>
+        </div>
+      </article>
+
+      <!-- FLECHA -->
+      <div class="show-arrow" aria-hidden="true" data-reveal>
+        <Icon name="lucide:arrow-right" />
+      </div>
+
+      <!-- DESPUÉS -->
+      <article
+        class="show-card show-after"
+        data-reveal
+        style="--reveal-delay:140ms"
+      >
+        <div class="show-card-top">
+          <span class="show-tag show-tag-after">
+            <span class="show-status-dot"></span>
+            CON SPIRA DENTAL
+          </span>
+          <span class="show-card-number">02</span>
+        </div>
+
+        <h3>Todo bajo control</h3>
+        <p class="show-card-subtitle">
+          Más orden para trabajar con tranquilidad.
+        </p>
+
+        <ul>
+          {despues.map((t) => (
+            <li>
+              <span class="show-mark show-mark-good">
+                <Icon name="lucide:circle-check" />
+              </span>
+              <span>{t}</span>
+            </li>
+          ))}
+        </ul>
+
+        <!-- WHATSAPP -->
+        <div class="show-chat" aria-hidden="true">
+
+          <div class="show-chat-head">
+            <div class="show-chat-avatar">
+              <Icon name="lucide:message-circle" />
+            </div>
+            <div class="show-chat-title">
+              <strong>Tu clínica dental</strong>
+              <small>
+                <span class="show-online"></span>
+                Recordatorio automático
+              </small>
+            </div>
+            <Icon name="lucide:more-vertical" class="show-chat-more" />
+          </div>
+
+          <div class="show-chat-body">
+
+            <div class="show-chat-date">
+              <span>HOY</span>
+            </div>
+
+            <div class="show-bubble show-bubble-in">
+              Hola María 👋 te recordamos tu cita de mañana a las
+              <b>09:00</b>. Responde <b>1</b> para confirmar.
+              <small>10:30 a. m.</small>
+            </div>
+
+            <div class="show-bubble show-bubble-out">
+              1
+              <span class="show-message-time">
+                10:32
+                <Icon name="lucide:check-check" />
+              </span>
+            </div>
+
+          </div>
+
+          <div class="show-chat-footer">
+            <Icon name="lucide:check-circle-2" />
+            <span>Confirmación recibida</span>
+          </div>
+
+        </div>
+
+        <div class="show-card-bottom show-bottom-after">
+          <Icon name="lucide:sparkles" />
+          <span>Una gestión más organizada</span>
+        </div>
+
+      </article>
+
+    </div>
+
+  </section>
+
+</Section>
+
+<!-- ANIMACIÓN DE SCROLL -->
+<script>
+  let showObserver: IntersectionObserver | null = null;
+
+  function initShowAnimations() {
+    const elements = document.querySelectorAll<HTMLElement>(
+      '.show-premium [data-reveal]'
+    );
+
+    showObserver?.disconnect();
+
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      elements.forEach((element) => {
+        element.classList.add('is-visible');
+      });
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          const element = entry.target as HTMLElement;
+
+          if (entry.isIntersecting) {
+            element.classList.add('is-visible');
+          } else {
+            element.dataset.from =
+              entry.boundingClientRect.top < 0 ? 'above' : 'below';
+
+            element.classList.remove('is-visible');
+          }
+        });
+      },
+      {
+        threshold: 0.12,
+        rootMargin: '0px 0px -40px 0px',
+      }
+    );
+
+    elements.forEach((element) => observer.observe(element));
+    showObserver = observer;
+  }
+
+  initShowAnimations();
+
+  document.addEventListener('astro:page-load', initShowAnimations);
+</script>
+
+<style>
+/* =========================================
+   SPIRA DENTAL
+   COLORES Y ESTILO
+========================================= */
+
+.show-premium {
+  --sp-navy: #0A1A4F;
+  --sp-blue: #0F6BE0;
+  --sp-blue-light: #2696F5;
+  --sp-ink: #263D5E;
+  --sp-muted: #63758D;
+  --sp-green: #12A875;
+  --sp-red: #DF6268;
+
+  position: relative;
+  isolation: isolate;
+  padding: 35px 0 40px;
+  color: var(--sp-ink);
+}
+
+/* =========================================
+   FONDO
+========================================= */
+
+.show-bg {
+  position: absolute;
+  inset: -35px 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  background:
+    radial-gradient(
+      ellipse at 12% 15%,
+      rgba(38,150,245,.12),
+      transparent 38%
+    ),
+    radial-gradient(
+      ellipse at 90% 80%,
+      rgba(102,199,245,.14),
+      transparent 38%,
+    );
+}
+
+.show-glow {
+  position: absolute;
+  width: 370px;
+  height: 370px;
+  border-radius: 50%;
+  filter: blur(100px);
+  animation: show-glow 12s ease-in-out infinite alternate;
+}
+
+.show-glow-one {
+  top: 0;
+  left: -240px;
+  background: rgba(38,150,245,.13);
+}
+
+.show-glow-two {
+  right: -200px;
+  bottom: 0;
+  background: rgba(75,175,238,.15);
+  animation-delay: -5s;
+}
+
+.show-grid {
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(
+    rgba(15,107,224,.12) 1px,
+    transparent 1px
+  );
+  background-size: 25px 25px;
+  opacity: .25;
+  mask-image: linear-gradient(
+    to bottom,
+    transparent,
+    black 20%,
+    black 80%,
+    transparent
+  );
+}
+
+@keyframes show-glow {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(25px, -18px, 0);
+  }
+}
+
+/* =========================================
+   ANIMACIÓN DE SCROLL
+========================================= */
+
+.show-premium [data-reveal] {
+  opacity: 0;
+  transform: translateY(35px);
+  transition:
+    opacity .75s cubic-bezier(.2,.7,.2,1),
+    transform .75s cubic-bezier(.2,.7,.2,1);
+  transition-delay: 0ms;
+  will-change: opacity, transform;
+}
+
+.show-premium [data-reveal].is-visible {
+  opacity: 1;
+  transform: translateY(0);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+.show-premium [data-reveal][data-from="above"]:not(.is-visible) {
+  transform: translateY(-35px);
+}
+
+/* =========================================
+   ENCABEZADO
+========================================= */
+
+.show-heading {
+  text-align: center;
+}
+
+.show-description {
+  max-width: 560px;
+  margin: 13px auto 43px;
+  color: var(--sp-muted);
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+/* =========================================
+   COMPARACIÓN
+========================================= */
+
+.show-compare {
+  display: grid;
+  grid-template-columns: minmax(0,1fr) auto minmax(0,1.1fr);
+  align-items: stretch;
+  gap: 18px;
+  max-width: 960px;
+  margin: 0 auto;
+}
+
+/* =========================================
+   TARJETAS
+========================================= */
+
+.show-card {
+  position: relative;
+  min-width: 0;
+  padding: 28px;
+  overflow: hidden;
+  border-radius: 22px;
+  transition:
+    box-shadow .4s ease,
+    translate .4s ease,
+    border-color .4s ease;
+}
+
+.show-card:hover {
+  translate: 0 -5px;
+}
+
+/* Cabecera */
+
+.show-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.show-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: .12em;
+}
+
+.show-status-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+}
+
+.show-card-number {
+  font-size: 12px;
+  font-weight: 900;
+  opacity: .45;
+}
+
+.show-card h3 {
+  margin: 17px 0 5px;
+  font-size: 23px;
+  font-weight: 900;
+  letter-spacing: -.04em;
+  line-height: 1.2;
+}
+
+.show-card-subtitle {
+  margin: 0 0 24px;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.show-card ul {
+  display: grid;
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.show-card li {
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+  font-size: 13px;
+  line-height: 1.6;
+  opacity: 0;
+  transform: translateY(8px);
+  transition:
+    opacity .55s ease,
+    transform .55s ease;
+}
+
+.show-card.is-visible li {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.show-card.is-visible li:nth-child(1) {
+  transition-delay: 100ms;
+}
+
+.show-card.is-visible li:nth-child(2) {
+  transition-delay: 180ms;
+}
+
+.show-card.is-visible li:nth-child(3) {
+  transition-delay: 260ms;
+}
+
+.show-card.is-visible li:nth-child(4) {
+  transition-delay: 340ms;
+}
+
+.show-mark {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  margin-top: 1px;
+}
+
+.show-mark svg {
+  width: 19px;
+  height: 19px;
+  stroke-width: 2.3;
+}
+
+/* =========================================
+   TARJETA ANTES
+========================================= */
+
+.show-before {
+  border: 1px solid #F0DCDD;
+  border-top: 3px solid #DF6268;
+  background: linear-gradient(
+    145deg,
+    #FFFFFF 0%,
+    #FFFAFA 100%
+  );
+  box-shadow: 0 12px 32px rgba(38,28,50,.055);
+}
+
+.show-before:hover {
+  border-color: #EABFC1;
+  box-shadow: 0 20px 40px rgba(190,76,82,.10);
+}
+
+.show-before .show-tag {
+  color: #C94E57;
+}
+
+.show-before .show-status-dot {
+  background: #DF6268;
+  box-shadow: 0 0 0 4px rgba(223,98,104,.12);
+}
+
+.show-before .show-card-number {
+  color: #B96C72;
+}
+
+.show-before h3 {
+  color: #243B63;
+}
+
+.show-before .show-card-subtitle {
+  color: #76869B;
+}
+
+.show-before li {
+  color: #4E6078;
+}
+
+.show-mark-bad {
+  color: #D95760;
+}
+
+/* =========================================
+   TARJETA DESPUÉS
+========================================= */
+
+.show-after {
+  border: 1px solid #C6DCF3;
+  border-top: 3px solid #1676D5;
+  background: linear-gradient(
+    145deg,
+    #FFFFFF 0%,
+    #F8FBFF 62%,
+    #EEF6FF 100%
+  );
+  box-shadow: 0 15px 38px rgba(10,65,140,.09);
+}
+
+.show-after:hover {
+  border-color: #9FC9ED;
+  box-shadow: 0 22px 46px rgba(15,107,224,.14);
+}
+
+.show-after .show-tag {
+  color: #1265BA;
+}
+
+.show-after .show-status-dot {
+  background: #13A875;
+  box-shadow: 0 0 0 4px rgba(19,168,117,.12);
+}
+
+.show-after .show-card-number {
+  color: #1676D5;
+}
+
+.show-after h3 {
+  color: var(--sp-navy);
+}
+
+.show-after .show-card-subtitle {
+  color: #687D99;
+}
+
+.show-after li {
+  color: #354F70;
+}
+
+.show-mark-good {
+  color: #12A875;
+}
+
+/* =========================================
+   FLECHA
+========================================= */
+
+.show-arrow {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  width: 47px;
+  height: 47px;
+  align-self: center;
+  place-items: center;
+  border: 4px solid white;
+  border-radius: 50%;
+  background: linear-gradient(
+    135deg,
+    #1269CE,
+    #2696E9
+  );
+  color: white;
+  box-shadow:
+    0 0 0 1px rgba(15,107,224,.13),
+    0 8px 20px rgba(15,107,224,.25);
+  animation: show-arrow 2.5s ease-in-out infinite;
+}
+
+.show-arrow svg {
+  width: 21px;
+  height: 21px;
+  stroke-width: 2.7;
+}
+
+@keyframes show-arrow {
+  0%, 100% {
+    translate: 0 0;
+  }
+  50% {
+    translate: 0 -5px;
+  }
+}
+
+/* =========================================
+   CHAT TIPO WHATSAPP
+========================================= */
+
+.show-chat {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  gap: 0;
+  margin-top: 25px;
+  overflow: hidden;
+  border: 1px solid #D4DDD7;
+  border-radius: 15px;
+  background: #EFEAE2;
+  box-shadow: 0 7px 21px rgba(20,50,50,.09);
+  animation: show-chat-float 5s ease-in-out infinite;
+}
+
+/* Cabecera verde WhatsApp */
+
+.show-chat-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px;
+  border-bottom: 1px solid rgba(255,255,255,.12);
+  background: #075E54;
+}
+
+.show-chat-avatar {
+  display: grid;
+  width: 37px;
+  height: 37px;
+  flex-shrink: 0;
+  place-items: center;
+  border-radius: 50%;
+  background: #128C7E;
+  color: white;
+}
+
+.show-chat-avatar svg {
+  width: 19px;
+  height: 19px;
+}
+
+.show-chat-title {
+  flex: 1;
+  min-width: 0;
+}
+
+.show-chat-head strong {
+  display: block;
+  color: #FFFFFF;
+  font-size: 12px;
+  font-weight: 850;
+}
+
+.show-chat-head small {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: 3px;
+  color: #D6E9E5;
+  font-size: 10px;
+}
+
+.show-online {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #8DE3A8;
+  box-shadow: 0 0 0 3px rgba(141,227,168,.13);
+}
+
+.show-chat-more {
+  width: 18px;
+  height: 18px;
+  color: #D9ECE7;
+}
+
+/* Cuerpo del chat */
+
+.show-chat-body {
+  display: grid;
+  gap: 11px;
+  padding: 15px 12px;
+  background-color: #EFEAE2;
+  background-image:
+    radial-gradient(
+      rgba(90,110,95,.07) .7px,
+      transparent .7px
+    );
+  background-size: 13px 13px;
+}
+
+.show-chat-date {
+  display: flex;
+  justify-content: center;
+}
+
+.show-chat-date span {
+  padding: 5px 11px;
+  border: 1px solid #E2E4DC;
+  border-radius: 20px;
+  background: #FFFFFF;
+  color: #65756C;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: .06em;
+}
+
+/* Mensajes */
+
+.show-bubble {
+  display: flex;
+  flex-direction: column;
+  max-width: 91%;
+  padding: 10px 12px 7px;
+  border-radius: 10px;
+  color: #26332F;
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1.65;
+  box-shadow: 0 1px 2px rgba(0,0,0,.09);
+}
+
+.show-bubble-in {
+  justify-self: start;
+  border-radius: 3px 10px 10px 10px;
+  background: #FFFFFF;
+}
+
+.show-bubble-in b {
+  color: #075E54;
+  font-weight: 800;
+}
+
+.show-bubble-in small {
+  margin-top: 5px;
+  color: #83918B;
+  font-size: 9px;
+  text-align: right;
+}
+
+/* Mensaje enviado */
+
+.show-bubble-out {
+  display: inline-flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 15px;
+  justify-self: end;
+  border-radius: 10px 3px 10px 10px;
+  background: #D9FDD3;
+  color: #1A3B30;
+  font-weight: 800;
+}
+
+.show-message-time {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  color: #758A80;
+  font-size: 9px;
+  font-weight: 500;
+}
+
+.show-message-time svg {
+  width: 14px;
+  height: 14px;
+  color: #34B7F1;
+}
+
+/* Pie del chat */
+
+.show-chat-footer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 10px;
+  border-top: 1px solid #E3E9E2;
+  background: #FFFFFF;
+  color: #16845A;
+  font-size: 10px;
+  font-weight: 800;
+}
+
+.show-chat-footer svg {
+  width: 15px;
+  height: 15px;
+}
+
+/* =========================================
+   PIE DE TARJETAS
+========================================= */
+
+.show-card-bottom {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 24px;
+  padding-top: 15px;
+  border-top: 1px solid;
+  font-size: 11px;
+  font-weight: 750;
+}
+
+.show-card-bottom svg {
+  width: 17px;
+  height: 17px;
+  flex-shrink: 0;
+}
+
+.show-bottom-before {
+  border-color: #F1E5E5;
+  color: #B75D63;
+}
+
+.show-bottom-after {
+  border-color: #DCEAF8;
+  color: #1267BE;
+}
+
+/* =========================================
+   MOVIMIENTO SUAVE DEL CHAT
+========================================= */
+
+@keyframes show-chat-float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-3px);
+  }
+}
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media(max-width: 900px) {
+  .show-compare {
+    grid-template-columns: minmax(0,1fr);
+    gap: 13px;
+    max-width: 620px;
+  }
+
+  .show-arrow {
+    justify-self: center;
+    transform: rotate(90deg);
+    animation: show-arrow-mobile 2.5s ease-in-out infinite;
+  }
+
+  .show-card {
+    padding: 26px;
+  }
+
+  @keyframes show-arrow-mobile {
+    0%, 100% {
+      translate: 0 0;
+    }
+    50% {
+      translate: 0 4px;
+    }
+  }
+}
+
+/* =========================================
+   MÓVIL
+========================================= */
+
+@media(max-width: 600px) {
+  .show-premium {
+    padding: 20px 0 27px;
+  }
+
+  .show-description {
+    margin: 11px auto 28px;
+    padding-inline: 10px;
+    font-size: 13px;
+    line-height: 1.7;
+  }
+
+  .show-compare {
+    gap: 12px;
+  }
+
+  .show-card {
+    padding: 21px;
+    border-radius: 18px;
+  }
+
+  .show-card h3 {
+    margin-top: 14px;
+    font-size: 21px;
+  }
+
+  .show-card-subtitle {
+    margin-bottom: 20px;
+    font-size: 11px;
+  }
+
+  .show-card ul {
+    gap: 14px;
+  }
+
+  .show-card li {
+    gap: 9px;
+    font-size: 12px;
+  }
+
+  .show-arrow {
+    width: 42px;
+    height: 42px;
+  }
+
+  .show-chat {
+    margin-top: 20px;
+  }
+
+  .show-card-bottom {
+    margin-top: 19px;
+  }
+}
+
+/* =========================================
+   MÓVILES PEQUEÑOS
+========================================= */
+
+@media(max-width: 380px) {
+  .show-card {
+    padding: 17px;
+  }
+
+  .show-card h3 {
+    font-size: 19px;
+  }
+
+  .show-tag {
+    font-size: 9px;
+  }
+
+  .show-card li {
+    font-size: 11px;
+  }
+
+  .show-bubble {
+    font-size: 10px;
+  }
+}
+
+/* =========================================
+   ACCESIBILIDAD
+========================================= */
+
+@media(prefers-reduced-motion: reduce) {
+  .show-premium *,
+  .show-premium *::before,
+  .show-premium *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .show-premium [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .show-card li {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+</style>
+  

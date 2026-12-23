@@ -1,0 +1,245 @@
+---
+import { Icon } from 'astro-icon/components';
+import { asset } from '../lib/url';
+
+const steps = [
+  {
+    title: 'Conocemos su clínica',
+    text: 'Conversamos y le mostramos cómo Spira Dental puede ayudarle.',
+    icon: 'lucide:messages-square',
+    image: asset('/spiradental-confianza-consulta.webp'),
+    alt: 'Profesional de odontología atendiendo en una clínica'
+  },
+  {
+    title: 'Preparamos su propuesta',
+    text: 'La adaptamos a la forma en que trabaja su clínica.',
+    icon: 'lucide:clipboard-list',
+    image: asset('/spiradental-sistema-en-uso.webp'),
+    alt: 'Consultorio odontológico moderno'
+  },
+  {
+    title: 'Ponemos todo en marcha',
+    text: 'Configuramos el sistema y capacitamos a su equipo.',
+    icon: 'lucide:settings',
+    image: asset('/spiradental-equipo-capacitacion.webp'),
+    alt: 'Equipamiento de una clínica dental'
+  },
+  {
+    title: 'Seguimos con usted',
+    text: 'Le damos soporte para que aproveche cada herramienta.',
+    icon: 'lucide:headset',
+    image: asset('/spiradental-experiencia-paciente.webp'),
+    alt: 'Profesionales de odontología trabajando en equipo'
+  },
+];
+
+const trust = [
+  ['lucide:file-check', 'Propuesta a su medida'],
+  ['lucide:graduation-cap', 'Capacitación para su equipo'],
+  ['lucide:headset', 'Soporte y acompañamiento'],
+];
+---
+
+<section class="ct" id="como-trabajamos" data-ct data-motion="full">
+  <div class="wrap">
+    <header class="head rv">
+      <p class="tag">Así trabajamos</p>
+      <h2>No estará solo. <span>Le acompañamos paso a paso.</span></h2>
+      <p class="lead">Cuatro etapas claras para empezar a usar Spira Dental en su clínica.</p>
+    </header>
+
+    <div class="layout">
+      <div class="side">
+        <div class="frame rv">
+          {steps.map((s, i) => (
+            <img
+              class:list={['big', { on: i === 0 }]}
+              src={s.image}
+              alt={s.alt}
+              loading="lazy"
+              decoding="async"
+            />
+          ))}
+          <span class="chip"><Icon name="lucide:heart-handshake" />Con usted en cada etapa</span>
+        </div>
+      </div>
+
+      <ol class="steps">
+        {steps.map((s, i) => (
+          <li class:list={['step', 'rv', { on: i === 0 }]} data-step={i}>
+            <span class="num">{i + 1}</span>
+            <div class="card">
+              <img class="small" src={s.image} alt="" loading="lazy" decoding="async" />
+              <h3><Icon name={s.icon} />{s.title}</h3>
+              <p>{s.text}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
+
+    <ul class="trust">
+      {trust.map(([i, t], n) => (
+        <li class="rv" style={`--d:${n * 120}ms`}><Icon name={i} />{t}</li>
+      ))}
+    </ul>
+
+    <div class="end rv">
+      <h3>Conozca el sistema antes de decidir</h3>
+      <a class="btn" data-wa href="#contacto" target="_blank" rel="noopener">
+        <Icon name="lucide:message-circle" />Solicitar demostración
+      </a>
+    </div>
+  </div>
+</section>
+
+<script is:inline data-astro-rerun>
+  window.ctMotion = () => {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return 'off';
+    const cores = navigator.hardwareConcurrency || 8;
+    const memory = navigator.deviceMemory || 8;
+    if (navigator.connection?.saveData || cores <= 2 || memory <= 2) return 'lite';
+    return cores <= 4 || memory <= 4 ? 'mid' : 'full';
+  };
+  document.querySelectorAll('[data-ct]').forEach((el) => {
+    el.dataset.motion = window.ctMotion();
+  });
+</script>
+
+<script>
+  let ctCleanup: Array<() => void> = [];
+
+  const initCT = () => {
+    ctCleanup.forEach((fn) => fn());
+    ctCleanup = [];
+
+    document.querySelectorAll<HTMLElement>('[data-ct]').forEach((root) => {
+      if (root.dataset.ready) return;
+      root.dataset.ready = 'true';
+
+      const tier = root.dataset.motion || 'full';
+
+      // Usa el número del botón flotante de WhatsApp si no hay uno fijo
+      const other = [...document.querySelectorAll<HTMLAnchorElement>('a[href*="wa.me/"], a[href*="api.whatsapp.com"]')]
+        .find((a) => !a.hasAttribute('data-wa'));
+      const num = other?.href.match(/(?:wa\.me\/|phone=)\+?(\d{8,15})/)?.[1];
+      const link = root.querySelector<HTMLAnchorElement>('a[data-wa]');
+      if (link && num) {
+        link.href = `https://wa.me/${num}?text=${encodeURIComponent('Hola, quiero solicitar una demostración de Spira Dental.')}`;
+      }
+
+      if (!('IntersectionObserver' in window)) return;
+
+      // La etapa al centro de la pantalla se ilumina y cambia la foto
+      const steps = root.querySelectorAll<HTMLElement>('.step');
+      const photos = root.querySelectorAll<HTMLElement>('.big');
+      const active = new IntersectionObserver((entries) => {
+        entries.forEach((e) => {
+          if (!e.isIntersecting) return;
+          const n = Number((e.target as HTMLElement).dataset.step);
+          steps.forEach((s, i) => s.classList.toggle('on', i === n));
+          photos.forEach((p, i) => p.classList.toggle('on', i === n));
+        });
+      }, { rootMargin: '-48% 0px -48% 0px' });
+      steps.forEach((s) => active.observe(s));
+      ctCleanup.push(() => active.disconnect());
+
+      // Entradas: off no anima
+      if (tier === 'off') {
+        root.querySelectorAll('.rv').forEach((el) => el.classList.add('in'));
+        return;
+      }
+
+      root.classList.add('motion');
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach((e) => {
+          if (e.intersectionRatio >= 0.12) e.target.classList.add('in');
+          else if (!e.isIntersecting) e.target.classList.remove('in');
+        });
+      }, { threshold: [0, 0.12] });
+      root.querySelectorAll('.rv').forEach((el) => io.observe(el));
+      ctCleanup.push(() => io.disconnect());
+    });
+  };
+
+  initCT();
+  document.addEventListener('astro:page-load', initCT);
+  document.addEventListener('astro:before-swap', () => {
+    ctCleanup.forEach((fn) => fn());
+    ctCleanup = [];
+  });
+</script>
+
+<style is:global>
+  html, body { overflow-x: clip; }
+</style>
+
+<style>
+.ct { --ink:#0a1a4f; --blue:#2547e0; --soft:#55648f; position:relative; width:100vw; margin-left:calc(50% - 50vw); padding:72px 0; color:var(--ink); background:radial-gradient(ellipse at 85% 20%, rgba(99,120,240,.26), transparent 36%), radial-gradient(ellipse at 8% 75%, rgba(84,140,255,.18), transparent 34%), linear-gradient(180deg,#F4F7FF,#E8EEFF 50%,#F4F7FF); }
+.ct * { box-sizing:border-box; }
+h2, h3, p, ol, ul { margin:0; padding:0; }
+ol, ul { list-style:none; }
+.ct :global(svg) { width:20px; height:20px; flex-shrink:0; }
+.wrap { max-width:1100px; margin:auto; padding:0 24px; }
+.head { max-width:680px; margin:0 auto 48px; text-align:center; }
+.tag { display:inline-block; padding:7px 15px; border-radius:40px; background:#dbe3ff; color:#1b38b8; font-size:13px; font-weight:800; }
+h2 { margin:14px 0; font-size:clamp(30px,4.4vw,50px); font-weight:800; line-height:1.08; letter-spacing:-.035em; text-wrap:balance; }
+h2 span { display:block; color:var(--blue); }
+.lead { color:var(--soft); line-height:1.6; }
+
+.layout { display:grid; grid-template-columns:1fr 1fr; gap:56px; }
+.frame { position:sticky; top:110px; height:460px; overflow:hidden; border:6px solid #fff; border-radius:28px; background:#dbe3ff; box-shadow:0 26px 52px rgba(37,71,224,.22); }
+.big { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; opacity:0; scale:1.1; transition:opacity .7s, scale 3s; }
+.big.on { opacity:1; scale:1; }
+.chip { position:absolute; left:18px; bottom:18px; display:flex; align-items:center; gap:10px; padding:12px 16px; border-radius:16px; background:#fff; font-size:13px; font-weight:800; box-shadow:0 12px 28px rgba(10,26,79,.25); animation:bob 5s ease-in-out infinite; }
+.chip :global(svg), h3 :global(svg) { color:var(--blue); }
+
+.steps { position:relative; display:grid; gap:18px; }
+.steps::before { content:''; position:absolute; top:30px; bottom:30px; left:21px; width:2px; background:#cdd8fc; }
+.step { position:relative; display:flex; align-items:center; gap:18px; min-height:130px; }
+.num { z-index:1; display:grid; place-items:center; width:44px; height:44px; flex-shrink:0; border:2px solid #cdd8fc; border-radius:50%; background:#fff; color:var(--blue); font-weight:800; transition:.3s; }
+.step.on .num { border-color:var(--blue); background:var(--blue); color:#fff; box-shadow:0 0 0 6px rgba(37,71,224,.15); }
+.card { flex:1; min-width:0; padding:22px; border:1.5px solid transparent; border-radius:20px; background:rgba(255,255,255,.7); transition:.35s; }
+.step.on .card { border-color:var(--blue); background:#fff; box-shadow:0 18px 36px rgba(37,71,224,.2); }
+.card h3 { display:flex; align-items:center; gap:10px; font-size:19px; font-weight:800; }
+.card p { margin-top:8px; color:var(--soft); font-size:14px; line-height:1.6; }
+.small { display:none; }
+
+.trust { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin-top:48px; }
+.trust li { display:flex; align-items:center; justify-content:center; gap:10px; padding:18px; border-radius:18px; background:#fff; font-size:14px; font-weight:800; box-shadow:0 14px 30px rgba(37,71,224,.13); }
+.trust :global(svg) { color:#0b7a48; }
+.end { margin-top:40px; text-align:center; }
+.end h3 { margin-bottom:18px; font-size:clamp(21px,2.6vw,28px); font-weight:800; }
+.btn { display:inline-flex; align-items:center; justify-content:center; gap:10px; min-height:54px; padding:0 28px; border-radius:14px; background:var(--blue); color:#fff; font-weight:800; text-decoration:none; box-shadow:0 12px 26px rgba(37,71,224,.35); transition:translate .2s; }
+.btn:hover { translate:0 -3px; }
+.btn:focus-visible { outline:3px solid #22b8f0; outline-offset:3px; }
+
+.motion .rv { opacity:0; transform:translateY(46px); transition:opacity .9s ease var(--d,0ms), transform .9s cubic-bezier(.16,1,.3,1) var(--d,0ms); }
+.motion .rv.in { opacity:1; transform:none; }
+@keyframes bob { 50% { translate:0 -7px; } }
+
+@media (max-width:800px) {
+  .ct { padding:48px 0; }
+  .wrap { padding:0 16px; }
+  .layout { grid-template-columns:1fr; }
+  .side { display:none; }
+  .steps::before { left:17px; }
+  .step { align-items:flex-start; gap:12px; }
+  .num { width:36px; height:36px; }
+  .card { padding:14px; }
+  .small { display:block; width:100%; height:150px; margin-bottom:12px; object-fit:cover; border-radius:12px; }
+  .trust { grid-template-columns:1fr; gap:10px; margin-top:32px; }
+  .trust li { justify-content:flex-start; }
+  .btn { width:100%; }
+}
+@media (prefers-reduced-motion:reduce) {
+  .chip { animation:none; }
+  .big, .num, .card, .btn { transition:none; }
+}
+
+/* GAMA BAJA: sin ciclos infinitos, transiciones cortas */
+[data-ct][data-motion="lite"] .chip { animation: none; }
+[data-ct][data-motion="lite"] .big { transition: opacity .4s; }
+[data-ct][data-motion="lite"] .big.on { scale: 1; }
+[data-ct][data-motion="lite"] .motion .rv { transition-duration: .4s; }
+</style>

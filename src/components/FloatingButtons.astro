@@ -1,0 +1,127 @@
+---
+import { Icon } from 'astro-icon/components';
+import { links } from '../data/site';
+---
+
+<div class="fab-wrap" data-fab>
+  <button type="button" class="fab-top" aria-label="Volver al inicio de la página" data-top>
+    <span class="fab-tip" aria-hidden="true">Subir</span>
+    <svg class="fab-ring" viewBox="0 0 58 58" aria-hidden="true" focusable="false">
+      <circle class="ring-bg" cx="29" cy="29" r="26" />
+      <circle class="ring-fill" cx="29" cy="29" r="26" pathLength="100" />
+    </svg>
+    <Icon name="lucide:arrow-up" class="fab-arrow" />
+  </button>
+
+  <a href={links.whatsapp} class="fab-wa" target="_blank" rel="noopener noreferrer" aria-label="Escribir por WhatsApp para solicitar una demostración (se abre en una pestaña nueva)">
+    <span class="fab-tip wa-tip" aria-hidden="true"><b>¿Tiene dudas?</b>Escríbanos por WhatsApp</span>
+    <span class="wa-dot" aria-hidden="true"></span>
+    <svg class="wa-icon" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+      <path fill="currentColor" d="M16 .8A15.1 15.1 0 0 0 3.05 23.7L1 31l7.48-1.96A15.2 15.2 0 1 0 16 .8Zm0 27.7c-2.4 0-4.75-.65-6.8-1.9l-.49-.3-4.43 1.16 1.18-4.31-.32-.51A12.55 12.55 0 1 1 16 28.5Zm6.9-9.4c-.38-.19-2.23-1.1-2.58-1.22-.35-.13-.6-.19-.85.19-.25.37-.98 1.22-1.2 1.47-.22.25-.44.28-.82.1-.38-.19-1.6-.59-3.04-1.88-1.12-1-1.88-2.24-2.1-2.62-.22-.38-.02-.58.16-.76.17-.16.38-.44.57-.66.19-.22.25-.38.38-.63.13-.25.06-.47-.03-.66-.1-.19-.85-2.04-1.16-2.79-.3-.73-.62-.63-.85-.64h-.73c-.25 0-.66.1-1.01.47-.35.38-1.33 1.3-1.33 3.16s1.36 3.66 1.55 3.91c.19.25 2.67 4.08 6.46 5.72.9.39 1.6.62 2.14.8.9.29 1.72.25 2.37.15.72-.11 2.23-.91 2.55-1.79.31-.88.31-1.63.22-1.79-.1-.16-.35-.25-.73-.44Z" />
+    </svg>
+  </a>
+</div>
+
+<script>
+  const initFab = () => {
+    document.querySelectorAll<HTMLElement>('[data-fab]').forEach((root) => {
+      if (root.dataset.ready === 'true') return;
+      root.dataset.ready = 'true';
+      const btn = root.querySelector<HTMLButtonElement>('[data-top]');
+      const fill = root.querySelector<SVGCircleElement>('.ring-fill');
+      if (!btn || !fill) return;
+
+      let ticking = false;
+      const update = () => {
+        ticking = false;
+        const max = document.documentElement.scrollHeight - window.innerHeight;
+        const p = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+        fill.style.strokeDashoffset = String(100 * (1 - p));
+        btn.classList.toggle('show', window.scrollY > 420);
+      };
+      const onScroll = () => {
+        if (ticking) return;
+        ticking = true;
+        requestAnimationFrame(update);
+      };
+      window.addEventListener('scroll', onScroll, { passive: true });
+      window.addEventListener('resize', onScroll);
+      update();
+
+      btn.addEventListener('click', () => {
+        const still = matchMedia('(prefers-reduced-motion: reduce)').matches
+          || document.documentElement.dataset.motion === 'off';
+        window.scrollTo({ top: 0, behavior: still ? 'auto' : 'smooth' });
+      });
+    });
+  };
+  initFab();
+  document.addEventListener('astro:page-load', initFab);
+</script>
+
+<style>
+  .fab-wrap { position:fixed; right:max(24px, env(safe-area-inset-right, 0px)); bottom:calc(24px + env(safe-area-inset-bottom, 0px)); z-index:60; display:flex; flex-direction:column; align-items:center; gap:14px; pointer-events:none; }
+  .fab-wrap > * { pointer-events:auto; }
+
+  .fab-tip { position:absolute; right:calc(100% + 14px); top:50%; translate:8px -50%; padding:10px 15px; border:1px solid #dbe3ff; border-radius:14px; background:#fff; color:#0a1a4f; font-size:13px; font-weight:600; line-height:1.35; white-space:nowrap; text-align:left; box-shadow:0 10px 26px rgb(10 26 79 / 22%); opacity:0; visibility:hidden; pointer-events:none; transition:opacity .25s, translate .25s, visibility .25s; }
+  .wa-tip b { display:block; color:#1767d9; font-weight:800; }
+
+  .fab-top { position:relative; display:grid; place-items:center; width:52px; height:52px; padding:0; border:0; border-radius:50%; background:linear-gradient(145deg,#1273de,#0a1a4f); color:#fff; cursor:pointer; box-shadow:0 10px 24px rgb(10 26 79 / 40%); opacity:0; visibility:hidden; translate:0 18px; scale:.8; transition:opacity .4s, translate .4s, scale .4s, visibility .4s; }
+  .fab-top.show { opacity:1; visibility:visible; translate:0 0; scale:1; }
+  .fab-ring { position:absolute; inset:-3px; width:calc(100% + 6px); height:calc(100% + 6px); rotate:-90deg; pointer-events:none; }
+  .fab-ring circle { fill:none; stroke-width:3; }
+  .ring-bg { stroke:#dbe3ff; }
+  .ring-fill { stroke:#3db5ff; stroke-linecap:round; stroke-dasharray:100; stroke-dashoffset:100; }
+  .fab-top :global(.fab-arrow) { width:22px; height:22px; transition:translate .3s; }
+
+  .fab-wa { position:relative; isolation:isolate; display:grid; place-items:center; width:62px; height:62px; border-radius:50%; background:linear-gradient(145deg,#22b85a,#128c3e); color:#fff; box-shadow:0 0 0 4px #fff, 0 12px 28px rgb(18 140 62 / 50%); transition:scale .3s; }
+  .fab-wa::before, .fab-wa::after { content:''; position:absolute; inset:0; z-index:-1; border-radius:50%; background:rgb(34 184 90 / 55%); opacity:0; animation:ring 2.4s ease-out 3; }
+  .fab-wa::after { animation-delay:.8s; }
+  .wa-icon { width:34px; height:34px; }
+  .wa-dot { position:absolute; top:1px; right:1px; width:13px; height:13px; border:2px solid #fff; border-radius:50%; background:#f43f5e; }
+
+  button:focus-visible, a:focus-visible { outline:3px solid #2563eb; outline-offset:7px; }
+  button:focus-visible .fab-tip, a:focus-visible .fab-tip { opacity:1; visibility:visible; translate:0 -50%; }
+
+  @media (hover:hover) {
+    button:hover .fab-tip, a:hover .fab-tip { opacity:1; visibility:visible; translate:0 -50%; }
+    .fab-top:hover :global(.fab-arrow) { translate:0 -3px; }
+    .fab-wa:hover { scale:1.1; }
+  }
+
+  :global(:root[data-motion="full"]) .fab-wa::before,
+  :global(:root[data-motion="full"]) .fab-wa::after { animation-iteration-count:infinite; }
+  :global(:root[data-motion="full"]) .wa-icon { animation:wiggle 5s ease-in-out 2s infinite; }
+  :global(:root[data-motion="full"]) .wa-tip { animation:hello 6s ease 3s; }
+
+  @keyframes ring { 0% { scale:1; opacity:.7; } 100% { scale:1.6; opacity:0; } }
+  @keyframes wiggle { 0%,78%,100% { rotate:0deg; } 82%,90% { rotate:-14deg; } 86%,94% { rotate:14deg; } }
+  @keyframes hello { 10%,90% { opacity:1; visibility:visible; translate:0 -50%; } }
+
+  @media (max-width:600px) {
+    .fab-wrap { right:max(16px, env(safe-area-inset-right, 0px)); bottom:calc(18px + env(safe-area-inset-bottom, 0px)); gap:12px; }
+    .fab-top { width:46px; height:46px; }
+    .fab-wa { width:56px; height:56px; }
+    .wa-icon { width:30px; height:30px; }
+    .fab-tip { display:none; }
+  }
+  :global(:root[data-motion="off"]) .fab-wrap * { animation:none; transition:none; }
+  @media (prefers-reduced-motion:reduce) {
+    .fab-wa::before, .fab-wa::after, .wa-icon, .wa-tip { animation:none !important; }
+    .fab-top, .fab-wa, .fab-tip, .fab-top :global(.fab-arrow) { transition:none; }
+  }
+  @media print { .fab-wrap { display:none; } }
+  /* Acabado nítido: sin halos ni escalados, tamaño según la pantalla */
+  .fab-wrap { --size:clamp(48px, 3vw + 37px, 60px); right:max(clamp(12px, 2vw, 24px), env(safe-area-inset-right, 0px)); bottom:calc(clamp(14px, 2vw, 24px) + env(safe-area-inset-bottom, 0px)); gap:12px; }
+  .fab-wrap .fab-top, .fab-wrap .fab-wa { width:var(--size); height:var(--size); scale:none; }
+  .fab-wrap .fab-top { background:#0a3d91; box-shadow:0 2px 6px rgb(0 0 0 / 30%); }
+  .fab-wrap .fab-wa { background:#128c3e; border:2px solid #fff; box-shadow:0 2px 8px rgb(0 0 0 / 30%); transition:translate .2s, background-color .2s; }
+  .fab-wrap .fab-wa::before, .fab-wrap .fab-wa::after, .wa-dot { display:none; }
+  .fab-wrap .wa-icon { width:56%; height:56%; animation:none !important; }
+  .fab-wrap .fab-ring { inset:0; width:100%; height:100%; }
+  .ring-bg { stroke:#8fb8ee; }
+  .ring-fill { stroke:#fff; }
+  .fab-tip { box-shadow:0 2px 8px rgb(0 0 0 / 22%); }
+  @media (hover:hover) { .fab-wrap .fab-wa:hover { translate:0 -3px; background:#0f7a35; } }
+  @media print { .fab-wrap { display:none; } }
+</style>

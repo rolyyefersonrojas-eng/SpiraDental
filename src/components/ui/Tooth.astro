@@ -1,0 +1,339 @@
+
+---
+const { class: className = '', label = 'Ilustración 3D de un molar de cristal azul' } = Astro.props;
+---
+
+<svg
+  class:list={[className, 'tooth-premium']}
+  viewBox="0 0 500 560"
+  xmlns="http://www.w3.org/2000/svg"
+  role="img"
+  aria-label={label}
+>
+  <defs>
+    <!-- Luz principal -->
+    <radialGradient id="toothAura" cx="50%" cy="45%" r="55%">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity=".32"/>
+      <stop offset="65%" stop-color="#38BDF8" stop-opacity=".10"/>
+      <stop offset="100%" stop-color="#38BDF8" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Volumen del diente -->
+    <linearGradient id="toothCrystal" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="20%" stop-color="#EAFBFF"/>
+      <stop offset="42%" stop-color="#BDEEFF"/>
+      <stop offset="58%" stop-color="#F9FEFF"/>
+      <stop offset="78%" stop-color="#A6E4FA"/>
+      <stop offset="100%" stop-color="#4BADE0"/>
+    </linearGradient>
+
+    <!-- Reflejo izquierdo -->
+    <linearGradient id="toothLeft" x1="0" y1="0" x2="1" y2=".4">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="45%" stop-color="#E1F8FF"/>
+      <stop offset="100%" stop-color="#79D4F5"/>
+    </linearGradient>
+
+    <!-- Reflejo derecho -->
+    <linearGradient id="toothRight" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#B7EDFF"/>
+      <stop offset="50%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#39A9E5"/>
+    </linearGradient>
+
+    <!-- Brillo superior -->
+    <linearGradient id="toothHighlight" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity=".98"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity=".08"/>
+    </linearGradient>
+
+    <!-- Azul profundo -->
+    <linearGradient id="toothDepth" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#C4F3FF"/>
+      <stop offset="100%" stop-color="#168ACD"/>
+    </linearGradient>
+
+    <!-- Sombra -->
+    <filter id="toothShadow" x="-50%" y="-40%" width="200%" height="190%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="13" result="blur"/>
+      <feOffset dy="15" result="offset"/>
+      <feComponentTransfer>
+        <feFuncA type="linear" slope=".22"/>
+      </feComponentTransfer>
+      <feMerge>
+        <feMergeNode/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+    <!-- Resplandor -->
+    <filter id="toothGlow" x="-100%" y="-100%" width="300%" height="300%">
+      <feGaussianBlur stdDeviation="12"/>
+    </filter>
+
+    <!-- Recorte de la silueta -->
+    <clipPath id="toothClip">
+      <path d="
+        M250 82
+        C215 62 180 68 150 85
+        C100 110 68 150 68 205
+        C68 265 95 320 130 365
+        C153 395 163 425 164 470
+        C165 505 192 514 210 486
+        C229 457 229 410 250 374
+        C271 410 271 457 290 486
+        C308 514 335 505 336 470
+        C337 425 347 395 370 365
+        C405 320 432 265 432 205
+        C432 150 400 110 350 85
+        C320 68 285 62 250 82Z
+      "/>
+    </clipPath>
+  </defs>
+
+  <!-- Halo ambiental -->
+  <ellipse
+    cx="250"
+    cy="270"
+    rx="205"
+    ry="225"
+    fill="url(#toothAura)"
+  />
+
+  <ellipse
+    cx="250"
+    cy="515"
+    rx="105"
+    ry="13"
+    fill="#38BDF8"
+    opacity=".18"
+    filter="url(#toothGlow)"
+  />
+
+  <!-- Diente principal -->
+  <g class="tooth-body" filter="url(#toothShadow)">
+
+    <path
+      d="
+        M250 82
+        C215 62 180 68 150 85
+        C100 110 68 150 68 205
+        C68 265 95 320 130 365
+        C153 395 163 425 164 470
+        C165 505 192 514 210 486
+        C229 457 229 410 250 374
+        C271 410 271 457 290 486
+        C308 514 335 505 336 470
+        C337 425 347 395 370 365
+        C405 320 432 265 432 205
+        C432 150 400 110 350 85
+        C320 68 285 62 250 82Z
+      "
+      fill="url(#toothCrystal)"
+      stroke="#FFFFFF"
+      stroke-width="5"
+      stroke-linejoin="round"
+    />
+
+    <g clip-path="url(#toothClip)">
+
+      <!-- Faceta izquierda -->
+      <path
+        d="
+          M70 145
+          C115 70 190 72 247 112
+          C205 157 183 215 187 290
+          C190 370 172 438 190 520
+          C123 458 104 364 82 283
+          C59 222 52 176 70 145Z
+        "
+        fill="url(#toothLeft)"
+        opacity=".82"
+      />
+
+      <!-- Faceta central -->
+      <path
+        d="
+          M250 85
+          C300 75 365 95 405 153
+          C372 151 338 169 320 211
+          C295 268 294 338 273 394
+          C258 345 245 292 252 235
+          C258 177 280 128 250 85Z
+        "
+        fill="url(#toothHighlight)"
+        opacity=".9"
+      />
+
+      <!-- Faceta derecha -->
+      <path
+        d="
+          M350 96
+          C405 115 435 165 423 228
+          C412 296 376 366 346 421
+          C356 341 324 293 330 225
+          C335 169 369 134 350 96Z
+        "
+        fill="url(#toothRight)"
+        opacity=".8"
+      />
+
+      <!-- Profundidad inferior -->
+      <path
+        d="
+          M190 310
+          C212 340 232 365 250 374
+          C268 365 290 340 310 310
+          C302 390 302 459 330 510
+          C291 510 276 455 250 397
+          C224 455 209 510 170 510
+          C198 455 198 390 190 310Z
+        "
+        fill="url(#toothDepth)"
+        opacity=".48"
+      />
+
+      <!-- Reflejo vertical izquierdo -->
+      <path
+        d="M103 153 C75 228 112 324 145 375"
+        fill="none"
+        stroke="#FFFFFF"
+        stroke-width="13"
+        stroke-linecap="round"
+        opacity=".65"
+      />
+
+      <!-- Reflejo vertical derecho -->
+      <path
+        d="M383 154 C410 225 365 317 354 361"
+        fill="none"
+        stroke="#FFFFFF"
+        stroke-width="10"
+        stroke-linecap="round"
+        opacity=".7"
+      />
+
+      <!-- Brillo central -->
+      <path
+        d="M226 113 C251 143 240 185 222 221"
+        fill="none"
+        stroke="#FFFFFF"
+        stroke-width="8"
+        stroke-linecap="round"
+        opacity=".95"
+      />
+
+      <!-- Líneas de refracción -->
+      <path
+        d="M91 178 C112 137 148 113 185 106"
+        fill="none"
+        stroke="#FFFFFF"
+        stroke-width="4"
+        opacity=".75"
+      />
+
+      <path
+        d="M316 105 C351 111 380 137 395 167"
+        fill="none"
+        stroke="#FFFFFF"
+        stroke-width="4"
+        opacity=".8"
+      />
+
+      <!-- Brillo inferior -->
+      <ellipse
+        cx="250"
+        cy="400"
+        rx="25"
+        ry="85"
+        fill="#FFFFFF"
+        opacity=".13"
+      />
+
+    </g>
+
+    <!-- Contorno interior -->
+    <path
+      d="
+        M250 99
+        C209 81 171 88 140 112
+        C96 146 83 190 88 239
+      "
+      fill="none"
+      stroke="#FFFFFF"
+      stroke-width="3"
+      stroke-linecap="round"
+      opacity=".65"
+    />
+
+  </g>
+
+  <!-- Partículas de luz -->
+  <g class="tooth-sparkles">
+    <circle cx="78" cy="130" r="4" fill="#FFFFFF"/>
+    <circle cx="416" cy="188" r="5" fill="#FFFFFF"/>
+    <circle cx="105" cy="355" r="3" fill="#FFFFFF"/>
+    <circle cx="390" cy="390" r="4" fill="#FFFFFF"/>
+
+    <path d="M420 105 V125 M410 115 H430"
+      stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/>
+
+    <path d="M66 285 V299 M59 292 H73"
+      stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/>
+  </g>
+</svg>
+
+<style>
+  .tooth-premium {
+    display: block;
+    overflow: visible;
+    transform-origin: center;
+    animation: tooth-floating 6s ease-in-out infinite;
+    will-change: transform;
+  }
+
+  .tooth-body {
+    transform-origin: 50% 50%;
+    animation: tooth-glow 5s ease-in-out infinite;
+  }
+
+  .tooth-sparkles {
+    animation: sparkle-opacity 4s ease-in-out infinite;
+  }
+
+  @keyframes tooth-floating {
+    0%, 100% {
+      transform: translate3d(0, 0, 0);
+    }
+    50% {
+      transform: translate3d(0, -13px, 0);
+    }
+  }
+
+  @keyframes tooth-glow {
+    0%, 100% {
+      opacity: .96;
+    }
+    50% {
+      opacity: 1;
+    }
+  }
+
+  @keyframes sparkle-opacity {
+    0%, 100% {
+      opacity: .55;
+    }
+    50% {
+      opacity: 1;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .tooth-premium,
+    .tooth-body,
+    .tooth-sparkles {
+      animation: none;
+    }
+  }
+</style>

@@ -1,0 +1,408 @@
+---
+import { Icon } from 'astro-icon/components';
+import { hero, links } from '../data/site';
+import { asset, link } from '../lib/url';
+
+const problems = [
+  { number:'01', image: asset('/problems/01-agenda-descontrolada.png'), alt:'Calendario dental con citas desorganizadas', title:'Agenda descontrolada', description:'Citas cruzadas y olvidos.', solution:'Citas del día y avisos por WhatsApp.' },
+  { number:'02', image: asset('/problems/02-historias-clinicas.png'), alt:'Documentos e historias clínicas digitales', title:'Historias perdidas', description:'Fichas difíciles de encontrar.', solution:'La ficha de cada paciente a la mano.' },
+  { number:'03', image: asset('/problems/03-tratamientos-sin-control.png'), alt:'Panel de pagos y cuotas de tratamientos dentales', title:'Cuotas sin control', description:'Pagos pendientes que se olvidan.', solution:'Vea quién tiene saldo pendiente.' },
+  { number:'04', image: asset('/problems/04-caja-sin-claridad.png'), alt:'Panel financiero de ingresos y egresos', title:'Caja sin claridad', description:'Las cuentas no cuadran.', solution:'Sepa cuánto ingresó cada día.' },
+];
+---
+
+<section class="problem-section" id="problema" data-problem data-motion="full">
+
+  <div class="problem-bg" aria-hidden="true">
+    <div class="problem-glow pg1"></div>
+    <div class="problem-glow pg2"></div>
+    <div class="problem-glow pg3"></div>
+    <div class="problem-grid-pattern"></div>
+    <div class="problem-rings"><span></span><span></span></div>
+  </div>
+
+  <div class="problem-inner">
+
+    <header class="problem-header">
+      <div class="problem-eyebrow rv" style="--d:0ms"><span class="eyebrow-dot"></span>El reto de cada día</div>
+      <h2 class="rv" style="--d:90ms">¿Le pasa esto <span>en su clínica?</span></h2>
+      <p class="problem-sub rv" style="--d:150ms">Ordene citas, historias y caja en un solo sistema, y recupere tiempo para atender.</p>
+      <div class="problem-line rv" style="--d:180ms"></div>
+    </header>
+
+    <div class="problem-grid">
+      {problems.map((item, i) => (
+        <article class:list={['problem-card', 'rv', { on: i === 0 }]} style={`--d:${i * 110}ms`} tabindex="0">
+          <div class="problem-image">
+            <img src={item.image} alt={item.alt} loading="lazy" decoding="async" width="800" height="450" />
+            <span class="problem-number">{item.number}</span>
+          </div>
+          <div class="problem-card-content">
+            <h3>{item.title}</h3>
+            <p>{item.description}</p>
+            <p class="solution"><Icon name="lucide:check" /><span>{item.solution}</span></p>
+          </div>
+        </article>
+      ))}
+    </div>
+
+    <div class="problem-cta rv" style="--d:0ms">
+      <div>
+        <p class="cta-title">Toda su clínica en un solo panel.</p>
+        <ul class="cta-trust">
+          <li><Icon name="lucide:check" />Fácil de usar</li>
+          <li><Icon name="lucide:check" />Todo en un solo lugar</li>
+          <li><Icon name="lucide:check" />Pensado para clínicas dentales</li>
+        </ul>
+      </div>
+      <div class="cta-actions">
+        <a href={link(links.demo)} class="cta-button primary">{hero.primary}<Icon name="lucide:arrow-right" /></a>
+        <a href={link(links.ficha)} class="cta-button">{hero.secondary}</a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<script is:inline data-astro-rerun>
+  // Tier de rendimiento para este componente (antes de pintar)
+  window.problemMotion = () => {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return 'off';
+    const cores = navigator.hardwareConcurrency || 8;
+    const memory = navigator.deviceMemory || 8;
+    if (navigator.connection?.saveData || cores <= 2 || memory <= 2) return 'lite';
+    return cores <= 4 || memory <= 4 ? 'mid' : 'full';
+  };
+  document.querySelectorAll('[data-problem]').forEach((el) => {
+    el.dataset.motion = window.problemMotion();
+  });
+</script>
+
+<script>
+  let problemObserver: IntersectionObserver | undefined;
+  let problemCleanup: Array<() => void> = [];
+
+  const initProblem = () => {
+    problemCleanup.forEach((fn) => fn());
+    problemCleanup = [];
+
+    document.querySelectorAll<HTMLElement>('[data-problem]').forEach((root) => {
+      if (root.dataset.ready) return;
+      root.dataset.ready = 'true';
+
+      const tier = root.dataset.motion || 'full';
+
+      // Selección de tarjeta + luz que sigue al mouse
+      const cards = root.querySelectorAll<HTMLElement>('.problem-card');
+      const select = (card: HTMLElement) => cards.forEach((c) => c.classList.toggle('on', c === card));
+
+      cards.forEach((card) => {
+        const onClick = () => select(card);
+        const onFocus = () => select(card);
+        card.addEventListener('click', onClick);
+        card.addEventListener('focus', onFocus);
+
+        // La luz que sigue al mouse solo en gama media/alta y con puntero fino
+        if (tier !== 'lite' && tier !== 'off' && matchMedia('(hover: hover)').matches) {
+          const onEnter = (e: PointerEvent) => {
+            if (e.pointerType === 'mouse') select(card);
+          };
+          const onMove = (e: PointerEvent) => {
+            if (e.pointerType !== 'mouse') return;
+            const r = card.getBoundingClientRect();
+            card.style.setProperty('--mx', `${e.clientX - r.left}px`);
+            card.style.setProperty('--my', `${e.clientY - r.top}px`);
+          };
+          card.addEventListener('pointerenter', onEnter);
+          card.addEventListener('pointermove', onMove, { passive: true });
+          problemCleanup.push(() => {
+            card.removeEventListener('pointerenter', onEnter);
+            card.removeEventListener('pointermove', onMove);
+          });
+        }
+
+        problemCleanup.push(() => {
+          card.removeEventListener('click', onClick);
+          card.removeEventListener('focus', onFocus);
+        });
+      });
+
+      // Entradas: off/lite no animan
+      const items = root.querySelectorAll<HTMLElement>('.rv');
+      if (tier === 'off' || !('IntersectionObserver' in window)) {
+        items.forEach((el) => el.classList.add('in'));
+        return;
+      }
+
+      root.classList.add('motion');
+      problemObserver?.disconnect();
+
+      problemObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          const el = entry.target as HTMLElement;
+          if (entry.intersectionRatio >= 0.12) {
+            el.classList.add('in');
+          } else if (!entry.isIntersecting) {
+            el.dataset.from = entry.boundingClientRect.top < 0 ? 'above' : 'below';
+            el.classList.remove('in');
+          }
+        });
+      }, { threshold: [0, 0.12] });
+
+      items.forEach((el) => problemObserver!.observe(el));
+
+      // En lite: animación corta (sin blur, sin clip-path ni rebote)
+      if (tier === 'lite') root.classList.add('lite');
+    });
+
+    problemCleanup.push(() => problemObserver?.disconnect());
+  };
+
+  initProblem();
+  document.addEventListener('astro:page-load', initProblem);
+  document.addEventListener('astro:before-swap', () => {
+    problemCleanup.forEach((fn) => fn());
+    problemCleanup = [];
+  });
+</script>
+
+<style>
+.problem-section {
+  --navy: #0A1A4F;
+  --blue: #2547E0;
+  --ease: cubic-bezier(.2, .7, .2, 1);
+
+  position: relative;
+  isolation: isolate;
+  width: 100vw;
+  max-width: 100vw;
+  margin-left: calc(50% - 50vw);
+  margin-right: calc(50% - 50vw);
+  padding: 56px 0 60px;
+  overflow: hidden;
+  color: var(--navy);
+  background: #F4F7FF;
+}
+.problem-section * { box-sizing: border-box; }
+.problem-inner { width: 100%; max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+
+/* FONDO */
+.problem-bg {
+  position: absolute; inset: 0; z-index: -1; overflow: hidden; pointer-events: none;
+  background:
+    radial-gradient(ellipse at 8% 15%, rgba(84,140,255,.18), transparent 42%),
+    radial-gradient(ellipse at 90% 80%, rgba(110,80,255,.18), transparent 45%),
+    linear-gradient(180deg, #F4F7FF 0%, #EEF4FF 50%, #F6F9FF 100%);
+}
+.problem-grid-pattern {
+  position: absolute; inset: 0;
+  background-image: radial-gradient(rgba(15,60,160,.14) 1px, transparent 1px);
+  background-size: 28px 28px; opacity: .4;
+  mask-image: linear-gradient(to bottom, transparent, #000 15%, #000 85%, transparent);
+  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 15%, #000 85%, transparent);
+}
+.problem-glow {
+  position: absolute; width: 480px; height: 480px; border-radius: 50%;
+  filter: blur(120px);
+  animation: problem-glow-drift 14s ease-in-out infinite alternate;
+}
+.pg1 { top: -160px; left: -160px; background: rgba(64,130,255,.28); }
+.pg2 { right: -180px; bottom: -80px; background: rgba(120,90,255,.24); animation-delay: -5s; }
+.pg3 { top: 40%; left: 42%; width: 300px; height: 300px; background: rgba(255,255,255,.6); animation-delay: -8s; }
+.problem-rings { position: absolute; top: 10px; right: -180px; width: 430px; height: 430px; }
+.problem-rings span { position: absolute; inset: 0; border: 1px solid rgba(37,71,224,.08); border-radius: 50%; }
+.problem-rings span:nth-child(2) { inset: 55px; }
+
+/* ENCABEZADO */
+.problem-header { margin-bottom: 32px; text-align: center; }
+.problem-eyebrow {
+  display: inline-flex; align-items: center; gap: 10px;
+  color: var(--blue); font-size: 13px; font-weight: 800;
+}
+.eyebrow-dot {
+  width: 8px; height: 8px; border-radius: 50%; background: var(--blue);
+  animation: problem-pulse 2.4s ease-in-out infinite;
+}
+.problem-header h2 {
+  margin: 14px 0 0; font-size: clamp(32px, 4.6vw, 56px); font-weight: 900;
+  line-height: 1.1; letter-spacing: -.045em;
+}
+.problem-header h2 span {
+  display: block; color: transparent;
+  background: linear-gradient(100deg, #1B4CC4, #2F7BFF 30%, #8A7CFF 55%, #2F7BFF 80%, #1B4CC4);
+  background-size: 250% auto;
+  background-clip: text; -webkit-background-clip: text;
+  animation: problem-shine 7s linear infinite;
+}
+.problem-line { width: 72px; height: 4px; margin: 22px auto 0; border-radius: 4px; background: linear-gradient(90deg, #2547E0, #22B8F0); }
+
+/* TARJETAS */
+.problem-grid { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 20px; }
+.problem-card {
+  --mx: 50%; --my: 50%;
+  position: relative; isolation: isolate; min-width: 0;
+  padding: 10px; overflow: hidden; cursor: pointer;
+  border: 1.5px solid #D8DFF3; border-radius: 19px; background: #FFFFFF;
+  box-shadow: 0 10px 25px rgba(10,26,79,.06);
+}
+.problem-card::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; opacity: 0;
+  background: radial-gradient(300px circle at var(--mx) var(--my), rgba(79,110,240,.22), transparent 70%);
+  transition: opacity .4s; pointer-events: none;
+}
+.problem-card.on {
+  border-color: var(--blue);
+  box-shadow: 0 0 0 4px rgba(79,110,240,.16), 0 24px 48px rgba(37,71,224,.28);
+  translate: 0 -8px;
+  animation: problem-lit 1.1s ease-out;
+}
+.problem-card.on::before { opacity: 1; }
+.problem-card:focus-visible { outline: 3px solid #22B8F0; outline-offset: 3px; }
+
+.problem-image { position: relative; height: 180px; overflow: hidden; border-radius: 12px; background: #DCE3FA; isolation: isolate; }
+.problem-image img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .7s var(--ease); }
+.problem-card.on .problem-image img { transform: scale(1.07); }
+.problem-number {
+  position: absolute; z-index: 2; top: 10px; left: 10px;
+  display: grid; width: 36px; height: 36px; place-items: center; border-radius: 11px;
+  background: #FFFFFF; color: #1B38B8; font-size: 13px; font-weight: 900;
+  box-shadow: 0 5px 15px rgba(10,26,79,.14);
+  transition: background-color .3s, color .3s;
+}
+.problem-card.on .problem-number { background: var(--blue); color: #FFFFFF; }
+.problem-card-content { padding: 16px 8px 10px; text-align: center; }
+.problem-card h3 { margin: 0; font-size: 19px; font-weight: 900; line-height: 1.25; letter-spacing: -.03em; }
+.problem-card p { margin: 7px 0 0; color: #475569; font-size: 14px; line-height: 1.5; }
+
+/* SOLUCIÓN EN CADA TARJETA */
+.problem-sub { max-width: 560px; margin: 14px auto 0; color: #475569; font-size: 16px; line-height: 1.6; }
+.problem-card p.solution {
+  display: flex; align-items: flex-start; gap: 7px; margin-top: 14px; padding: 9px 10px;
+  border-radius: 10px; background: #EEF2FF; color: #1B38B8;
+  font-size: 12.5px; font-weight: 700; text-align: left;
+  transition: background-color .3s, color .3s;
+}
+.solution :global(svg) { flex-shrink: 0; width: 15px; height: 15px; margin-top: 2px; }
+.problem-card.on p.solution { background: #D1FAE5; color: #047857; }
+
+/* CIERRE */
+.problem-cta {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px;
+  margin-top: 30px; padding: 24px 28px; border-radius: 20px; color: #FFFFFF;
+  background: linear-gradient(110deg, #0A1A4F, #2547E0);
+  box-shadow: 0 22px 45px rgba(37,71,224,.28);
+}
+.cta-title { margin: 0; font-size: clamp(19px, 2.2vw, 25px); font-weight: 900; }
+.cta-trust { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 10px 0 0; padding: 0; list-style: none; font-size: 13px; }
+.cta-trust li { display: flex; align-items: center; gap: 6px; }
+.cta-trust :global(svg) { width: 15px; height: 15px; color: #6EE7B7; }
+.cta-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+.cta-button {
+  display: inline-flex; min-height: 50px; align-items: center; justify-content: center; gap: 9px;
+  padding: 0 22px; border: 1.5px solid rgba(255,255,255,.6); border-radius: 14px;
+  color: #FFFFFF; font-size: 14px; font-weight: 800; text-decoration: none;
+  transition: translate .2s, box-shadow .2s;
+}
+.cta-button.primary { border-color: #FFFFFF; background: #FFFFFF; color: #1B38B8; }
+.cta-button:hover { translate: 0 -2px; box-shadow: 0 10px 24px rgba(0,0,0,.22); }
+.cta-button:focus-visible { outline: 3px solid #22B8F0; outline-offset: 3px; }
+.cta-button :global(svg) { width: 18px; height: 18px; }
+
+/* SCROLL: entra y sale en ambos sentidos */
+.problem-section.motion .rv {
+  opacity: 0;
+  transform: translate3d(0, 60px, 0) scale(.93);
+  transition:
+    opacity 1s var(--ease) var(--d, 0ms),
+    transform 1s var(--ease) var(--d, 0ms),
+    translate .35s var(--ease),
+    box-shadow .35s ease,
+    border-color .35s ease;
+}
+.problem-section.motion .rv[data-from="above"]:not(.in) { transform: translate3d(0, -60px, 0) scale(.93); }
+.problem-section.motion .rv.in { opacity: 1; transform: none; }
+
+/* Blur y clip-path: solo en gama media/alta (mid/full) */
+.problem-section.motion[data-motion="full"] .rv,
+.problem-section.motion[data-motion="mid"] .rv {
+  filter: blur(6px);
+  transition:
+    opacity 1s var(--ease) var(--d, 0ms),
+    transform 1s var(--ease) var(--d, 0ms),
+    filter 1s ease var(--d, 0ms),
+    translate .35s var(--ease),
+    box-shadow .35s ease,
+    border-color .35s ease;
+}
+.problem-section.motion[data-motion="full"] .rv.in,
+.problem-section.motion[data-motion="mid"] .rv.in { filter: none; }
+
+.problem-section.motion[data-motion="full"] .problem-image,
+.problem-section.motion[data-motion="mid"] .problem-image {
+  clip-path: inset(0 0 100% 0 round 12px);
+  transition: clip-path .35s ease;
+}
+.problem-section.motion[data-motion="full"] .in .problem-image,
+.problem-section.motion[data-motion="mid"] .in .problem-image {
+  clip-path: inset(0 0 0 0 round 12px);
+  transition: clip-path 1s var(--ease) calc(var(--d, 0ms) + 150ms);
+}
+.problem-section.motion[data-motion="full"] .problem-number,
+.problem-section.motion[data-motion="mid"] .problem-number { scale: 0; }
+.problem-section.motion[data-motion="full"] .in .problem-number,
+.problem-section.motion[data-motion="mid"] .in .problem-number {
+  scale: 1;
+  transition: scale .6s cubic-bezier(.34,1.56,.64,1) calc(var(--d, 0ms) + 600ms), background-color .3s, color .3s;
+}
+.problem-section.motion .problem-line { scale: 0 1; }
+.problem-section.motion .problem-line.in { scale: 1; transition: scale 1.1s var(--ease) .3s, opacity .5s, transform .5s, filter .5s; }
+
+/* Gama baja (lite): entradas cortas, sin ciclos infinitos, sin zoom */
+.problem-section[data-motion="lite"] .problem-glow,
+.problem-section[data-motion="lite"] .eyebrow-dot,
+.problem-section[data-motion="lite"] .problem-header h2 span { animation: none; }
+.problem-section[data-motion="lite"] .problem-card.on .problem-image img { transform: none; }
+.problem-section[data-motion="lite"] .problem-card.on { translate: none; }
+
+/* Pausa ciclos al interactuar */
+.problem-section:has(.problem-card:hover) .problem-glow,
+.problem-section:has(.problem-card:focus-visible) .problem-glow { animation-play-state: paused; }
+
+@keyframes problem-glow-drift {
+  from { transform: translate3d(-15px,-10px,0) scale(.95); }
+  to   { transform: translate3d(25px,20px,0) scale(1.1); }
+}
+@keyframes problem-pulse { 0%, 100% { box-shadow: 0 0 0 4px rgba(37,71,224,.12); } 50% { box-shadow: 0 0 0 8px rgba(37,71,224,.03); } }
+@keyframes problem-shine { to { background-position: -250% center; } }
+@keyframes problem-lit { 40% { box-shadow: 0 0 0 9px rgba(79,110,240,.1), 0 0 42px rgba(79,110,240,.6); } }
+
+/* RESPONSIVE */
+@media (max-width: 1000px) {
+  .problem-grid { grid-template-columns: repeat(2, minmax(0,1fr)); gap: 16px; }
+  /* En móvil/tablet el blur es caro: sin él */
+  .problem-section.motion[data-motion="full"] .rv,
+  .problem-section.motion[data-motion="mid"] .rv { filter: none; }
+}
+@media (max-width: 600px) {
+  .problem-section { padding: 44px 0 90px; }
+  .problem-inner { padding: 0 16px; }
+  .problem-header { margin-bottom: 30px; }
+  .problem-grid { grid-template-columns: minmax(0,1fr); gap: 14px; }
+  .problem-card { display: flex; align-items: center; gap: 8px; }
+  .problem-card.on { translate: 0 -3px; }
+  .problem-image { width: 108px; height: 96px; flex-shrink: 0; }
+  .problem-number { width: 28px; height: 28px; top: 6px; left: 6px; font-size: 11px; }
+  .problem-card-content { flex: 1; min-width: 0; padding: 4px 6px; text-align: left; }
+  .problem-card h3 { font-size: 17px; }
+  .problem-card p { margin-top: 4px; font-size: 13px; }
+  .problem-card p.solution { margin-top: 8px; padding: 6px 8px; font-size: 12px; }
+  .problem-sub { font-size: 14px; }
+  .problem-cta { margin-top: 22px; padding: 22px 18px; text-align: center; }
+  .cta-trust { justify-content: center; }
+  .cta-actions, .cta-button { width: 100%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .problem-section *, .problem-section *::before { animation: none !important; transition: none !important; }
+}
+</style>

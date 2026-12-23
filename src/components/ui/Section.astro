@@ -1,0 +1,8 @@
+---
+interface Props { id?: string; class?: string; tone?: 'white' | 'soft' | 'bg' | 'navy'; }
+const { id, class: extra = '', tone = 'white' } = Astro.props;
+const tones = { white: 'bg-white', soft: 'bg-soft', bg: 'bg-bg', navy: 'bg-navy text-white' };
+---
+<section id={id} class={`${tones[tone]} py-20 sm:py-24 ${extra}`}>
+  <div class="mx-auto max-w-7xl px-5 sm:px-8"><slot /></div>
+</section>

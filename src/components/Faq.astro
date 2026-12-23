@@ -1,0 +1,255 @@
+---
+import { Icon } from 'astro-icon/components';
+import Section from './ui/Section.astro';
+import SectionHead from './ui/SectionHead.astro';
+import { faq, links } from '../data/site';
+---
+
+<Section id="preguntas" tone="bg">
+  <div class="faq-section" data-faq data-motion="full">
+    <div class="faq-bg" aria-hidden="true">
+      <div class="faq-glow g1"></div>
+      <div class="faq-glow g2"></div>
+    </div>
+
+    <div class="faq-intro rv">
+      <div class="faq-label">
+        <Icon name="lucide:message-circle-question" />
+        <span>RESOLVEMOS TUS DUDAS</span>
+      </div>
+      <SectionHead eyebrow={faq.eyebrow} title={faq.title} />
+      <p class="faq-description">
+        Conoce más sobre nuestra plataforma y descubre cómo puede ayudarte
+        a simplificar la gestión diaria de tu clínica dental.
+      </p>
+      <div class="faq-deco"><span></span><Icon name="lucide:arrow-down" /><span></span></div>
+    </div>
+
+    <div class="faq-content rv">
+      <div class="faq-topline">
+        <h3>Todo lo que necesitas saber</h3>
+        <div class="faq-count">
+          <Icon name="lucide:help-circle" />
+          <span>{faq.items.length} respuestas</span>
+        </div>
+      </div>
+
+      <div class="faq-list">
+        {faq.items.map((f, i) => (
+          <details class="faq-item rv" style={`--d:${i * 70}ms`}>
+            <summary>
+              <span class="faq-number">{String(i + 1).padStart(2, '0')}</span>
+              <span class="faq-question">{f.q}</span>
+              <span class="faq-toggle"><Icon name="lucide:plus" /></span>
+            </summary>
+            <div class="faq-answer"><p>{f.a}</p></div>
+          </details>
+        ))}
+      </div>
+
+      <div class="faq-bottom rv">
+        <div class="faq-bottom-icon"><Icon name="lucide:headset" /></div>
+        <div class="faq-bottom-text">
+          <strong>¿Tienes alguna otra consulta?</strong>
+          <span>Estamos aquí para ayudarte y resolver tus dudas.</span>
+        </div>
+        <a href={links.whatsapp} target="_blank" rel="noopener noreferrer" class="faq-contact">
+          Contáctanos <Icon name="lucide:arrow-up-right" />
+        </a>
+      </div>
+    </div>
+  </div>
+</Section>
+
+<script is:inline data-astro-rerun>
+  window.faqMotion = () => {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return 'off';
+    const cores = navigator.hardwareConcurrency || 8;
+    const memory = navigator.deviceMemory || 8;
+    if (navigator.connection?.saveData || cores <= 2 || memory <= 2) return 'lite';
+    return cores <= 4 || memory <= 4 ? 'mid' : 'full';
+  };
+  document.querySelectorAll('[data-faq]').forEach((el) => {
+    el.dataset.motion = window.faqMotion();
+  });
+</script>
+
+<script>
+  let faqCleanup: Array<() => void> = [];
+
+  const initFaq = () => {
+    faqCleanup.forEach((fn) => fn());
+    faqCleanup = [];
+
+    document.querySelectorAll<HTMLElement>('[data-faq]').forEach((root) => {
+      if (root.dataset.ready === 'true') return;
+      root.dataset.ready = 'true';
+
+      const tier = root.dataset.motion || 'full';
+
+      // Solo una pregunta abierta a la vez
+      const items = root.querySelectorAll<HTMLDetailsElement>('.faq-item');
+      items.forEach((item) => {
+        const onToggle = () => {
+          if (item.open) items.forEach((other) => { if (other !== item) other.open = false; });
+        };
+        item.addEventListener('toggle', onToggle);
+        faqCleanup.push(() => item.removeEventListener('toggle', onToggle));
+      });
+
+      if (tier === 'off' || !('IntersectionObserver' in window)) {
+        root.querySelectorAll('.rv').forEach((el) => el.classList.add('in'));
+        return;
+      }
+
+      root.classList.add('motion');
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach((e) => {
+          if (e.intersectionRatio >= 0.12) e.target.classList.add('in');
+          else if (!e.isIntersecting) e.target.classList.remove('in');
+        });
+      }, { threshold: [0, 0.12] });
+      root.querySelectorAll('.rv').forEach((el) => io.observe(el));
+      faqCleanup.push(() => io.disconnect());
+    });
+  };
+
+  initFaq();
+  document.addEventListener('astro:page-load', initFaq);
+  document.addEventListener('astro:before-swap', () => {
+    faqCleanup.forEach((fn) => fn());
+    faqCleanup = [];
+  });
+</script>
+
+<style is:global>
+  html, body { overflow-x: clip; }
+</style>
+
+<style>
+.faq-section { --grad:linear-gradient(100deg,#1273de,#2547e0); --navy:#0a1a4f; --soft:#3d4b75; position:relative; isolation:isolate; max-width:1050px; margin:0 auto; padding:30px 0; }
+.faq-section * { box-sizing:border-box; }
+.faq-section :global(svg) { width:18px; height:18px; flex-shrink:0; }
+
+.faq-bg { position:absolute; top:-60px; bottom:-60px; left:50%; width:100vw; translate:-50% 0; z-index:-1; overflow:hidden; pointer-events:none; background:linear-gradient(180deg,#F4F7FF 0,#fff 260px,#fff 80%,#F4F7FF); }
+.faq-glow { position:absolute; width:520px; height:520px; border-radius:50%; animation:glow 10s ease-in-out infinite alternate; }
+.g1 { top:40px; left:-220px; background:radial-gradient(circle,rgba(61,181,255,.18),transparent 68%); }
+.g2 { right:-220px; bottom:40px; background:radial-gradient(circle,rgba(37,71,224,.12),transparent 68%); animation-delay:-5s; }
+
+.faq-intro { max-width:720px; margin:0 auto 48px; text-align:center; }
+.faq-label { display:inline-flex; align-items:center; gap:9px; margin-bottom:18px; padding:9px 18px; border-radius:50px; background:var(--grad); color:#fff; font-size:12px; font-weight:800; box-shadow:0 10px 22px -8px rgba(37,71,224,.6); }
+.faq-intro :global(h2) { color:var(--navy); }
+.faq-description { max-width:570px; margin:16px auto 0; color:var(--soft); font-size:15px; line-height:1.8; }
+.faq-deco { display:flex; align-items:center; justify-content:center; gap:13px; margin-top:24px; color:#2563eb; }
+.faq-deco span { width:70px; height:3px; border-radius:3px; background:var(--grad); }
+.faq-deco :global(svg) { animation:arrow 2s ease-in-out infinite; }
+
+.faq-content { padding:30px; border:1px solid #dbe3ff; border-radius:30px; background:#fff; box-shadow:0 30px 60px -22px rgba(37,71,224,.3); }
+.faq-topline { display:flex; align-items:center; justify-content:space-between; gap:16px; margin-bottom:22px; }
+.faq-topline h3 { margin:0; color:var(--navy); font-size:23px; font-weight:900; }
+.faq-count { display:flex; align-items:center; gap:7px; padding:9px 14px; border-radius:30px; background:#eaf0ff; color:var(--navy); font-size:12px; font-weight:700; white-space:nowrap; }
+
+.faq-list { display:grid; gap:12px; }
+.faq-item { --c:#1767d9; position:relative; overflow:hidden; border:1px solid color-mix(in srgb,var(--c) 30%,#fff); border-radius:18px; background:linear-gradient(100deg,color-mix(in srgb,var(--c) 9%,#fff),#fff 60%); transition:border-color .3s, box-shadow .3s, translate .3s; }
+.faq-item:hover { translate:0 -3px; }
+.faq-item:hover, .faq-item[open] { border-color:var(--c); box-shadow:0 18px 34px -16px var(--c); }
+.faq-item::after { content:''; position:absolute; inset:0 auto 0 0; width:4px; background:var(--c); scale:1 0; transform-origin:top; transition:scale .4s; }
+.faq-item[open]::after { scale:1 1; }
+summary { display:flex; align-items:center; gap:16px; padding:18px 20px; cursor:pointer; list-style:none; }
+summary::-webkit-details-marker { display:none; }
+summary:focus-visible { outline:2px solid var(--c); outline-offset:-4px; border-radius:18px; }
+.faq-number { display:grid; place-items:center; width:40px; height:40px; flex-shrink:0; border-radius:13px; background:var(--c); color:#fff; font-size:12px; font-weight:900; box-shadow:0 8px 16px -6px var(--c); transition:rotate .3s; }
+.faq-item:hover .faq-number { rotate:-6deg; }
+.faq-question { flex:1; color:var(--navy); font-size:15px; font-weight:700; line-height:1.6; }
+.faq-toggle { display:grid; place-items:center; width:34px; height:34px; flex-shrink:0; border-radius:50%; background:color-mix(in srgb,var(--c) 12%,#fff); color:var(--c); transition:rotate .35s, background .3s; }
+.faq-item[open] .faq-toggle { rotate:135deg; background:var(--c); color:#fff; }
+.faq-answer { padding:0 24px 22px 76px; animation:answer .4s ease; }
+.faq-answer p { margin:0; color:var(--soft); font-size:14px; line-height:1.85; }
+
+.faq-bottom { display:flex; align-items:center; gap:17px; margin-top:26px; padding:22px 24px; border-radius:20px; background:linear-gradient(100deg,#0a1a4f,#1767d9); color:#fff; }
+.faq-bottom-icon { display:grid; place-items:center; width:52px; height:52px; flex-shrink:0; border-radius:16px; background:rgba(255,255,255,.2); animation:bob 4s ease-in-out infinite; }
+.faq-bottom-text { display:grid; flex:1; min-width:0; gap:4px; font-size:13px; }
+.faq-bottom-text strong { font-size:16px; }
+.faq-contact { display:inline-flex; align-items:center; justify-content:center; gap:8px; padding:13px 20px; border-radius:12px; background:#fff; color:#1b38b8; font-size:13px; font-weight:900; text-decoration:none; transition:translate .25s; }
+.faq-contact:hover { translate:0 -3px; }
+.faq-contact:focus-visible { outline:3px solid var(--navy); outline-offset:3px; }
+
+.motion .rv { opacity:0; transform:translateY(55px) scale(.96); transition:opacity .8s ease var(--d,0ms), transform .9s cubic-bezier(.16,1,.3,1) var(--d,0ms), translate .3s, box-shadow .3s, border-color .3s; }
+.motion .rv.in { opacity:1; transform:none; }
+
+@keyframes glow { to { translate:40px 30px; scale:1.12; } }
+@keyframes arrow { 50% { translate:0 5px; } }
+@keyframes bob { 50% { translate:0 -6px; } }
+@keyframes answer { from { opacity:0; translate:0 -8px; } }
+
+@media (max-width:640px) {
+  .faq-section { padding:15px 0; }
+  .faq-intro { margin-bottom:32px; }
+  .faq-content { padding:14px; border-radius:22px; }
+  .faq-topline h3 { font-size:18px; }
+  .faq-count { display:none; }
+  summary { gap:10px; padding:14px 12px; }
+  .faq-number { width:32px; height:32px; }
+  .faq-question { font-size:13px; }
+  .faq-toggle { width:28px; height:28px; }
+  .faq-answer { padding:0 14px 18px 54px; }
+  .faq-bottom { flex-wrap:wrap; padding:16px; }
+  .faq-contact { width:100%; }
+}
+@media (prefers-reduced-motion:reduce) {
+  .faq-section, .faq-section *, .faq-section *::after { animation:none !important; transition:none !important; }
+}
+
+/* =========================================================
+   RENDIMIENTO ADAPTATIVO POR DISPOSITIVO
+   ========================================================= */
+
+/* Gama media (mid): sin glows animados ni bob/arrow continuos */
+[data-faq][data-motion="mid"] .faq-glow,
+[data-faq][data-motion="mid"] .faq-deco :global(svg),
+[data-faq][data-motion="mid"] .faq-bottom-icon { animation: none; }
+
+/* Gama baja (lite) y off: sin ciclos infinitos */
+[data-faq][data-motion="lite"] .faq-glow,
+[data-faq][data-motion="lite"] .faq-deco :global(svg),
+[data-faq][data-motion="lite"] .faq-bottom-icon,
+[data-faq][data-motion="off"] .faq-glow,
+[data-faq][data-motion="off"] .faq-deco :global(svg),
+[data-faq][data-motion="off"] .faq-bottom-icon {
+  animation: none !important;
+}
+
+/* En lite/off: entradas más cortas y sin scale */
+[data-faq][data-motion="lite"] .motion .rv,
+[data-faq][data-motion="off"] .motion .rv {
+  transform: translateY(20px);
+  transition-duration: .4s;
+}
+[data-faq][data-motion="lite"] .motion .rv.in,
+[data-faq][data-motion="off"] .motion .rv.in { transform: none; }
+
+/* En lite: la respuesta aparece sin animación */
+[data-faq][data-motion="lite"] .faq-answer,
+[data-faq][data-motion="off"] .faq-answer { animation: none; }
+
+/* Táctil: sin levantar tarjetas al tocar */
+@media (hover: none) {
+  .faq-item:hover { translate: none; }
+  .faq-item:hover .faq-number { rotate: none; }
+  .faq-contact:hover { translate: none; }
+}
+
+/* Pantallas muy pequeñas */
+@media (max-width: 360px) {
+  .faq-content { padding: 10px; }
+  summary { padding: 12px 10px; gap: 8px; }
+  .faq-question { font-size: 12.5px; }
+  .faq-answer { padding: 0 10px 16px 50px; font-size: 13px; }
+  .faq-bottom { padding: 14px; gap: 12px; }
+}
+
+/* Monitores grandes */
+@media (min-width: 1500px) {
+  .faq-section { max-width: 1200px; }
+}
+</style>
