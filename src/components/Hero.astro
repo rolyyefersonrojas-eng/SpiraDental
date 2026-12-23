@@ -71,7 +71,7 @@ const words = ['Su', 'clínica', 'en', 'orden,'];
       <div class="visual" role="group" aria-label={hero.visualAlt}>
         <div class="stage">
           <div class="badge">
-            <img src={logo} alt="Logo de Spira Dental" width="420" height="420" decoding="async" fetchpriority="high" />
+            <img src={logo} alt="Logo de Spira Dental" width="420" height="420" loading="eager" decoding="async" fetchpriority="high" />
           </div>
 
           <div class="panel">
@@ -396,6 +396,24 @@ h1 em::after { content: ''; position: absolute; left: 0; right: 0; bottom: -.04e
 [data-hero][data-motion="lite"] .enter:is(.slot, li), [data-hero][data-motion="lite"] .bars span, [data-hero][data-motion="lite"] .hint { animation-delay: .5s; }
 [data-hero][data-motion="lite"] .sample, [data-hero][data-motion="lite"] h1 em::after { animation-delay: .8s; }
 [data-hero][data-motion="lite"][data-auto] .card.on[data-go="0"]:not([data-again]) .progress { animation-delay: 1.2s; }
+
+/* =========================================================
+   LCP OPTIMIZADO: el panel se pinta al instante en móvil
+   ========================================================= */
+@media (max-width: 850px) {
+  .panel { animation: none !important; }
+  .badge { animation: none !important; }
+  .badge::after { animation: none !important; }
+  .pop { animation: none !important; }
+  .sample { animation: none !important; }
+  .enter { animation-duration: .25s !important; animation-delay: 0s !important; }
+  .word { animation-duration: .3s !important; animation-delay: 0s !important; }
+  h1 em::after { animation: none !important; }
+  .slot::before { animation: none !important; }
+}
+
+.panel { animation-delay: 0s !important; }
+.badge { animation-delay: 0s !important; }
 
 @media (min-width: 1700px) {
   .wrap { max-width: 1500px; }
