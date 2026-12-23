@@ -4,8 +4,8 @@ import icon from 'astro-icon';
 import tailwindcss from '@tailwindcss/vite';
 
 export default defineConfig({
-  site: 'https://spiradental.spiratech.pe',
-  base: '/',                      
+  site: 'https://rolyyefersonrojas-eng.github.io',
+  base: '/SpiraDental/',
   output: 'static',
   integrations: [sitemap({ filter: (page) => !page.includes('/404') }), icon()],
   vite: { plugins: [tailwindcss()] },
