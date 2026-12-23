@@ -56,8 +56,11 @@ const trust = [
               class:list={['big', { on: i === 0 }]}
               src={s.image}
               alt={s.alt}
+              width="900"
+              height="600"
               loading="lazy"
               decoding="async"
+              fetchpriority="low"
             />
           ))}
           <span class="chip"><Icon name="lucide:heart-handshake" />Con usted en cada etapa</span>
@@ -69,7 +72,7 @@ const trust = [
           <li class:list={['step', 'rv', { on: i === 0 }]} data-step={i}>
             <span class="num">{i + 1}</span>
             <div class="card">
-              <img class="small" src={s.image} alt="" loading="lazy" decoding="async" />
+              <img class="small" src={s.image} alt="" width="900" height="600" loading="lazy" decoding="async" fetchpriority="low" />
               <h3><Icon name={s.icon} />{s.title}</h3>
               <p>{s.text}</p>
             </div>
@@ -119,7 +122,6 @@ const trust = [
 
       const tier = root.dataset.motion || 'full';
 
-      // Usa el número del botón flotante de WhatsApp si no hay uno fijo
       const other = [...document.querySelectorAll<HTMLAnchorElement>('a[href*="wa.me/"], a[href*="api.whatsapp.com"]')]
         .find((a) => !a.hasAttribute('data-wa'));
       const num = other?.href.match(/(?:wa\.me\/|phone=)\+?(\d{8,15})/)?.[1];
@@ -130,7 +132,6 @@ const trust = [
 
       if (!('IntersectionObserver' in window)) return;
 
-      // La etapa al centro de la pantalla se ilumina y cambia la foto
       const steps = root.querySelectorAll<HTMLElement>('.step');
       const photos = root.querySelectorAll<HTMLElement>('.big');
       const active = new IntersectionObserver((entries) => {
@@ -144,7 +145,6 @@ const trust = [
       steps.forEach((s) => active.observe(s));
       ctCleanup.push(() => active.disconnect());
 
-      // Entradas: off no anima
       if (tier === 'off') {
         root.querySelectorAll('.rv').forEach((el) => el.classList.add('in'));
         return;
@@ -237,9 +237,10 @@ h2 span { display:block; color:var(--blue); }
   .big, .num, .card, .btn { transition:none; }
 }
 
-/* GAMA BAJA: sin ciclos infinitos, transiciones cortas */
 [data-ct][data-motion="lite"] .chip { animation: none; }
 [data-ct][data-motion="lite"] .big { transition: opacity .4s; }
 [data-ct][data-motion="lite"] .big.on { scale: 1; }
 [data-ct][data-motion="lite"] .motion .rv { transition-duration: .4s; }
+
+.frame img.big { content-visibility: auto; contain-intrinsic-size: 900px 600px; }
 </style>
